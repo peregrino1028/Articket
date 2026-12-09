@@ -1,0 +1,42 @@
+name: articket weekly pipeline
+
+on:
+  schedule:
+    - cron: "0 12 * * 0"     # 매주 일요일 21:00 KST (UTC 12:00)
+  workflow_dispatch:          # 수동 실행 버튼
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Download Korean font
+        run: |
+          mkdir -p fonts
+          curl -L -o "fonts/NotoSansKR.ttf" \
+            "https://github.com/google/fonts/raw/main/ofl/notosanskr/NotoSansKR%5Bwght%5D.ttf"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run pipeline (fetch → cards)
+        env:
+          KOPIS_SERVICE_KEY: ${{ secrets.KOPIS_SERVICE_KEY }}
+          DATA_API_KEY: ${{ secrets.DATA_API_KEY }}
+        run: python main.py fetch && python main.py cards
+
+      - name: Commit generated cards
+        run: |
+          git config user.name "articket-bot"
+          git config user.email "bot@articket.kr"
+          git add output/ data/
+          git commit -m "weekly cards $(date +%F)" || echo "no changes"
+          git push
