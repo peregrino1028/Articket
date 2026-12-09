@@ -50,20 +50,27 @@ def _wrap(draw, text, max_w, fnt):
     return lines
 
 
+def _fetch(url):
+    """KOPIS WAF는 python-requests UA를 차단 → curl로 내려받기"""
+    import subprocess
+    r = subprocess.run(["curl", "-sSL", "-m", "60", "-A",
+                        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                        "AppleWebKit/537.36 Chrome/126.0 Safari/537.36",
+                        url], capture_output=True)
+    return r.stdout if (r.returncode == 0 and len(r.stdout) > 1000) else None
+
+
 def download_poster(url):
     """포스터 다운로드(캐시) → PIL Image, 실패 시 회색 대체 이미지"""
     if not url:
         return Image.new("RGB", (720, 960), (224, 224, 224))
     name = url.split("/")[-1]
     path = POSTER_DIR / name
-    if not path.exists() and url:
-        try:
-            r = requests.get(url, timeout=30)
-            r.raise_for_status()
-            path.write_bytes(r.content)
-        except Exception:
-            path = None
-    if path and path.exists():
+    if not path.exists():
+        data = _fetch(url)
+        if data:
+            path.write_bytes(data)
+    if path.exists():
         try:
             return Image.open(path).convert("RGB")
         except Exception:
