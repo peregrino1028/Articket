@@ -5,6 +5,11 @@ on:
     - cron: "0 12 * * 0"     # 매주 일요일 21:00 KST (UTC 12:00)
   workflow_dispatch:          # 수동 실행 버튼
 
+# 동시 실행 방지 — 두 번 눌러도 하나만 돈다 (fetch first 충돌 원인 차단)
+concurrency:
+  group: articket-weekly
+  cancel-in-progress: true
+
 permissions:
   contents: write
 
@@ -37,6 +42,7 @@ jobs:
         run: |
           git config user.name "articket-bot"
           git config user.email "bot@articket.kr"
+          git pull --rebase --autostash origin main || true   # 원격에 새 커밋이 있어도 충돌 없이 이어붙임
           git add output/ data/
           git commit -m "weekly cards $(date +%F)" || echo "no changes"
           git push
