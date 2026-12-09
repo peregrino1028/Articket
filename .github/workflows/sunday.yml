@@ -7,18 +7,13 @@ on:
 
 concurrency:
   group: articket-weekly
-  cancel-in-progress: true    # 동시 실행되면 나중 것만 살리고 앞 것 자동 취소
-
-permissions:
-  contents: write
+  cancel-in-progress: true    # 동시 실행되면 앞의 것 자동 취소
 
 jobs:
   run:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0      # 전체 이력 받기 — 아래 rebase가 정상 작동하려면 필수 (이번 실패의 근본 원인)
 
       - uses: actions/setup-python@v5
         with:
@@ -39,11 +34,10 @@ jobs:
           DATA_API_KEY: ${{ secrets.DATA_API_KEY }}
         run: python main.py fetch && python main.py cards
 
-      - name: Commit generated cards
-        run: |
-          git config user.name "articket-bot"
-          git config user.email "bot@articket.kr"
-          git add output/ data/
-          git commit -m "weekly cards $(date +%F)" || echo "no changes"
-          git pull --rebase --autostash origin main    # 원격의 이전 결과를 이어붙임
-          git push || git push --force                 # 그래도 거부되면 최신 실행 결과로 갱신
+      # 결과를 "첨부파일"로 보관 — 저장소에 올리기(push)가 아예 없어서 충돌 불가능
+      - name: Save cards as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: articket-cards
+          path: output/
+          retention-days: 90
