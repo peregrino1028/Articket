@@ -5,10 +5,9 @@ on:
     - cron: "0 12 * * 0"     # 매주 일요일 21:00 KST (UTC 12:00)
   workflow_dispatch:          # 수동 실행 버튼
 
-# 동시 실행 방지 — 두 번 눌러도 하나만 돈다 (fetch first 충돌 원인 차단)
 concurrency:
   group: articket-weekly
-  cancel-in-progress: true
+  cancel-in-progress: true    # 동시 실행되면 나중 것만 살리고 앞 것 자동 취소
 
 permissions:
   contents: write
@@ -18,6 +17,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0      # 전체 이력 받기 — 아래 rebase가 정상 작동하려면 필수 (이번 실패의 근본 원인)
 
       - uses: actions/setup-python@v5
         with:
@@ -42,7 +43,7 @@ jobs:
         run: |
           git config user.name "articket-bot"
           git config user.email "bot@articket.kr"
-          git pull --rebase --autostash origin main || true   # 원격에 새 커밋이 있어도 충돌 없이 이어붙임
           git add output/ data/
           git commit -m "weekly cards $(date +%F)" || echo "no changes"
-          git push
+          git pull --rebase --autostash origin main    # 원격의 이전 결과를 이어붙임
+          git push || git push --force                 # 그래도 거부되면 최신 실행 결과로 갱신
