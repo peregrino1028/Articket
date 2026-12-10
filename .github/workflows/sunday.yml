@@ -15,6 +15,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # 지난 호 블로그 아카이브 병합용 — gh-pages가 있으면 가져옴(첫 실행은 없어도 무시)
+      - name: Fetch previous gh-pages (blog archive)
+        uses: actions/checkout@v4
+        continue-on-error: true
+        with:
+          ref: gh-pages
+          path: gh_prev
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -28,13 +36,14 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Run pipeline (fetch → cards → bundle)
+      - name: Run pipeline (fetch → cards → bundles + magazine blog)
         env:
           KOPIS_SERVICE_KEY: ${{ secrets.KOPIS_SERVICE_KEY }}
           DATA_API_KEY: ${{ secrets.DATA_API_KEY }}
+          BLOG_PREV_DIR: gh_prev/output/blog
         run: python main.py fetch && python main.py cards && python main.py blog
 
-      # 결과를 "첨부파일"로 보관 — 저장소에 올리기(push)가 아예 없어서 충돌 불가능
+      # 결과를 "첨부파일"로 보관 — 저장소 올리기(push)가 아예 없어서 충돌 불가능
       - name: Save cards as artifact
         uses: actions/upload-artifact@v4
         with:
@@ -42,20 +51,19 @@ jobs:
           path: output/
           retention-days: 90
 
-      # 티스토리 붙여넣기용 꾸러미(output/티스토리/*.html)도 artifact에 자동 포함됨
-
-      # 카드 이미지를 공개 URL로 올려서(gh-pages 브랜치) 티스토리 글에서 바로 보이게 함
-      # 최초 1회: 저장소 Settings → Pages → Source: "Deploy from a branch" → gh-pages 선택
-      - name: Stage images for GitHub Pages
+      # 지난 주 카드 이미지도 살려둠(옛 글의 이미지 링크 유지) — 새 파일은 덮지 않음
+      - name: Merge previous images
         run: |
-          mkdir -p pages_deploy/output
-          cp -r output/부산 output/울산 output/경남 pages_deploy/output/
-          cp output/cover_this_week.png pages_deploy/output/ 2>/dev/null || true
+          if [ -d gh_prev/output ]; then
+            cp -rn gh_prev/output/. output/ || true
+          fi
 
+      # 사이트 전체(카드 + 잡지 블로그)를 gh-pages에 배포 — 매주 깨끗하게 덮어씀
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_branch: gh-pages
-          publish_dir: pages_deploy
-          force_orphan: true    # 매주 깨끗하게 덮어씀 — 충돌 없음
+          publish_dir: output
+          exclude_assets: 'posters'
+          force_orphan: true
