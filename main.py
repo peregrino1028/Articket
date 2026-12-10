@@ -12,6 +12,7 @@ import store
 import kopis
 import standarddata
 import build_cards
+import build_blog
 
 week_label = (f"{date.today().strftime('%m.%d')}~"
               f"{(date.today() + timedelta(days=6)).strftime('%m.%d')}")
@@ -51,13 +52,19 @@ def step_cards():
         print("  [cards] 대상 없음 — 종료")
         return
     cover = build_cards.build_cover(rows, week_label)
+    cards_by_region = {}
     for region, plist in group_by_region(rows).items():
         cards = [build_cards.build_card(p, subdir=region) for p in plist]
+        cards_by_region[region] = cards
         print(f"  [cards] {region}: 카드 {len(cards)}장 → output/{region}/")
         if len(cards) > 40:
             print(f"  ⚠️ {region} 카드가 40장을 넘습니다 — 채널 소식 첨부 한도(40장)라"
                   f" output/{region}/에서 최신 40장만 골라 올리거나, 소식을 2편으로 나눠 올리세요")
     print(f"  [cards] 커버 1장 → output/cover_this_week.png")
+    try:
+        build_blog.build(rows, week_label, cards_by_region)
+    except Exception as e:
+        print(f"  [blog] 생성 실패(파이프라인은 계속): {e}")
 
 
 def step_blog():
