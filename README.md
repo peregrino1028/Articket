@@ -129,28 +129,24 @@ python main.py cards     # output/에 커버+상세 카드 PNG 생성
 - **라이선스**: 공공누리(출처표시) — 카드 하단에 "출처: 전국공연행사정보표준데이터" 표기를
   권장합니다. 필요하면 `build_cards.py` 푸터에 한 줄 추가.
 
-## 6. 티스토리 자동 발행 (Open API) — A부터 Z
+## 6. 티스토리 발행 — 반자동 꾸러미 방식
 
-1. **앱 등록**: https://www.tistory.com/guide/api/manage/register → 앱 등록
-   (App 이름: articket, Callback: `http://localhost` 아무거나)
-2. **Authentication Code 발급** — 브라우저에서:
-   ```
-   https://www.tistory.com/oauth/authorize?client_id={AppID}&redirect_uri={콜백}&response_type=code
-   ```
-   승인 후 주소창의 `code=...` 값 복사.
-3. **Access Token 발급**:
-   ```
-   https://www.tistory.com/oauth/access_token?client_id={AppID}&client_secret={Secret}&redirect_uri={콜백}&code={코드}&grant_type=authorization_code
-   ```
-   화면에 토큰이 그대로 표시됩니다.
-4. **시크릿 등록**: `TISTORY_TOKEN`(토큰), `TISTORY_BLOG`(티스토리 2차 주소, 예: articket)
-5. **워크플로우 활성화**: `sunday.yml`의 "Post to Tistory" 주석 해제.
-   - 카드 이미지는 `/post/attach`로 첨부 → CDN URL을 글 본문에 자동 삽입
-   - 매주 "모음 글 1편"이 발행됩니다. 개별 공연 글도 원하면 `post_tistory.py`의
-     `post_weekly`를 개별 카드 단위로 호출하도록 고치면 됩니다.
-6. **커스텀 도메인**: 티스토리 관리 → 스킨/도메인에서 www.articket.kr 연결 상태면
-   발행된 글은 www.articket.kr 에서 그대로 보입니다. API는 티스토리 2차 주소로
-   호출하므로 도메인 연결과 무관하게 동작합니다.
+티스토리 Open API가 2024년 2월 공식 종료되어(공지: notice.tistory.com/2664)
+API 자동 발행은 불가능합니다. 대신 파이프라인이 매주 일요일 지역별 글 HTML
+(꾸러미)을 만들어 두고, 운영자는 **붙여넣고 발행만** 누릅니다.
+
+**최초 1회 설정 (5분):**
+1. 저장소 Settings → Pages → Source: `Deploy from a branch` → Branch: `gh-pages` → Save
+   (gh-pages 브랜치는 첫 Actions 실행이 끝난 뒤에 나타납니다)
+2. 끝. 이후 매주 일요일에 카드 이미지가 공개 URL로 자동 올라갑니다.
+
+**매주 발행 방법 (지역당 1~2분):**
+1. Actions 실행 완료 → artifact `articket-cards` ZIP 다운로드 → 압축 해제
+2. `output/티스토리/` 폴더의 `[MM.DD~MM.DD] 부산 공연 소식.html` 을 메모장으로 열기 → 전체 복사
+3. 티스토리 글쓰기 → 우측 상단 모드를 **HTML** 로 변경 → 붙여넣기
+4. 기본 모드로 돌아와 미리보기 확인 → 제목·공개 설정 → **완료**
+5. 울산·경남도 같은 방식 (이미지는 자동으로 보입니다 — 별도 업로드 불필요)
+
 
 ## 7. Vercel — A부터 Z (지금은 필요 없지만, 챗봇 스킬 서버용)
 

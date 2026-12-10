@@ -78,6 +78,17 @@ def download_poster(url):
     return Image.new("RGB", (720, 960), (224, 224, 224))
 
 
+def _load_logo():
+    """assets/logo.png (투명 배경) — 없으면 None"""
+    p = FONT_DIR.parent / "assets" / "logo.png"
+    if not p.exists():
+        return None
+    try:
+        return Image.open(p).convert("RGBA")
+    except Exception:
+        return None
+
+
 def build_card(p, subdir=None):
     """공연 1건의 상세 카드 (1080x1440)"""
     card = Image.new("RGB", (CARD_W, CARD_H), BG_COLOR)
@@ -139,9 +150,18 @@ def build_card(p, subdir=None):
 
     # 푸터
     d.line([(M, y - 24), (CARD_W - M, y - 24)], fill=(220, 220, 220), width=2)
-    d.text((M, y), BRAND_NAME, font=font(36, bold=True), fill=DARK_COLOR)
-    d.text((CARD_W - M - d.textlength(BRAND_URL, font=font(34)), y + 6),
-           BRAND_URL, font=font(34), fill=GRAY_COLOR)
+    url_f = font(34)
+    bx = url_f.getbbox(BRAND_URL)          # www.articket.kr 텍스트의 실제 높이
+    lh = bx[3] - bx[1]
+    logo = _load_logo()
+    if logo:
+        lw = max(1, int(logo.width * (lh / logo.height)))
+        logo_r = logo.resize((lw, lh))
+        card.paste(logo_r, (M, y + 6 + bx[1]), logo_r)
+    else:
+        d.text((M, y), BRAND_NAME, font=font(36, bold=True), fill=DARK_COLOR)
+    d.text((CARD_W - M - d.textlength(BRAND_URL, font=url_f), y + 6),
+           BRAND_URL, font=url_f, fill=GRAY_COLOR)
     out_dir = OUTPUT_DIR / subdir if subdir else OUTPUT_DIR
     out_dir.mkdir(parents=True, exist_ok=True)
     # 파일명 규칙: 공연시작일_제목_ID.png  → 파일탐색기/앨범에서 날짜순 자동 정렬
@@ -168,8 +188,11 @@ def build_cover(performances, week_label):
     for p in performances[:10]:
         d.rounded_rectangle([M, y, M + 14, y + 52], 6, fill=ACCENT_COLOR)
         title = p.get("title", "")
-        if d.textlength(title, font=bold) > COVER_W - 2 * M - 190:
-            title = title[:int(len(title) * 0.8)] + "…"
+        max_tw = COVER_W - 2 * M - 190 - d.textlength(p.get("region", ""), font=body)
+        if d.textlength(title, font=bold) > max_tw:
+            while title and d.textlength(title + "…", font=bold) > max_tw:
+                title = title[:-1]
+            title += "…"
         d.text((M + 40, y + 4), title, font=bold, fill=DARK_COLOR)
         d.text((COVER_W - M - d.textlength(p.get("region", ""), font=body), y + 10),
                p.get("region", ""), font=body, fill=GRAY_COLOR)
