@@ -58,12 +58,17 @@ jobs:
             cp -rn gh_prev/output/. output/ || true
           fi
 
-      # 사이트 전체(카드 + 잡지 블로그)를 gh-pages에 배포 — 매주 깨끗하게 덮어씀
+      # 사이트 전체를 /output/ 경로 구조로 배포 — 기존 티스토리 글의 이미지 주소(output/…)가 그대로 유지되도록
+      - name: Stage site (keep /output/ path structure)
+        run: |
+          mkdir -p pages_deploy
+          cp -r output pages_deploy/output
+          rm -rf pages_deploy/output/posters
+
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_branch: gh-pages
-          publish_dir: output
-          exclude_assets: 'posters'
+          publish_dir: pages_deploy
           force_orphan: true
