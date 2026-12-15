@@ -8,6 +8,7 @@
 """
 import sys
 from datetime import date, timedelta
+import config
 import store
 import kopis
 import standarddata
@@ -20,7 +21,7 @@ week_label = (f"{date.today().strftime('%m.%d')}~"
 
 def step_fetch():
     all_rows = []
-    for region in ["부산", "울산", "경남"]:
+    for region in config.REGIONS:
         try:
             rows = kopis.fetch_region(region)
             print(f"  [kopis] {region}: {len(rows)}건")
