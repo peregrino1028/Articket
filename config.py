@@ -4,13 +4,24 @@
 # ── 지역 코드 (KOPIS 공통코드 PDF 기준: signgucode = 행정표준코드 앞 2자리) ──
 # https://kopis.or.kr/por/cs/openapi/openApiList.do
 REGIONS = {
+    "서울":  {"signgucode": "11"},
     "부산":  {"signgucode": "26"},
+    "대구":  {"signgucode": "27"},
+    "인천":  {"signgucode": "28"},
+    "광주":  {"signgucode": "29"},
+    "대전":  {"signgucode": "30"},
     "울산":  {"signgucode": "31"},
-    "경남":  {"signgucode": "48"},   # 창원·김해·양산 등 경남 전체 포함
+    "세종":  {"signgucode": "29010"},   # 세종특별자치시 (KOPIS 실측 검증 완료)
+    "경기":  {"signgucode": "41"},
+    "강원":  {"signgucode": "42"},
+    "충북":  {"signgucode": "43"},
+    "충남":  {"signgucode": "44"},
+    "전북":  {"signgucode": "45"},
+    "전남":  {"signgucode": "46"},
+    "경북":  {"signgucode": "47"},
+    "경남":  {"signgucode": "48"},      # 창원·김해·양산 등 경남 전체 포함
+    "제주":  {"signgucode": "49"},
 }
-
-# 확장 예정 지역은 여기에 한 줄 추가하면 됩니다.
-# "대구": {"signgucode": "27"},
 
 # ── 장르 코드 (KOPIS 공통코드) ──
 GENRES = {

@@ -124,8 +124,12 @@ def _post_page(region, week_label, plist, cards, out_path):
 
 
 def _index(posts, week_label, by_region, cards_by_region):
+    region_order = ["부산", "울산", "경남", "서울", "대구", "인천", "광주", "대전", "세종", "경기", "강원", "충북", "충남", "전북", "전남", "경북", "제주"]
+    ordered = [r for r in region_order if r in by_region] + \
+              [r for r in by_region if r not in region_order]
     sections = []
-    for region, plist in by_region.items():
+    for region in ordered:
+        plist = by_region[region]
         cards = cards_by_region.get(region, [])[:6]
         thumb_cells = []
         for c in cards:
@@ -202,14 +206,21 @@ def build(rows, week_label, cards_by_region=None):
     by_region = {}
     for r in rows:
         by_region.setdefault(r.get("region") or "기타", []).append(r)
-    for region, plist in by_region.items():
+    region_order = ["부산", "울산", "경남", "서울", "대구", "인천", "광주", "대전", "세종", "경기", "강원", "충북", "충남", "전북", "전남", "경북", "제주"]     # 표시 순서 고정
+    regions = [r for r in region_order if r in by_region] + \
+              [r for r in by_region if r not in region_order]
+    for region in regions:
+        plist = by_region[region]
         if (week_label, region) in have:
             continue
         fname = f"{week_key}_{region}.html"
         _post_page(region, week_label, plist, cards_by_region.get(region, []), blog_sub / fname)
         posts.append({"week": week_label, "region": region, "file": f"blog/{fname}",
                       "count": len(plist)})
-    posts.sort(key=lambda m: (m["week"], m["region"]))
+    region_order = ["부산", "울산", "경남", "서울", "대구", "인천", "광주", "대전", "세종", "경기", "강원", "충북", "충남", "전북", "전남", "경북", "제주"]
+    posts.sort(key=lambda m: (m["week"],
+        region_order.index(m["region"]) if m["region"] in region_order else 99,
+        m["region"]))
     (BLOG_DIR / "posts.json").write_text(
         json.dumps(posts, ensure_ascii=False, indent=1), encoding="utf-8")
     _index(posts, week_label, by_region, cards_by_region)
