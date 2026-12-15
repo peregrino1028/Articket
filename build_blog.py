@@ -11,6 +11,15 @@ from pathlib import Path
 from config import OUTPUT_DIR, BASE_DIR, BRAND_URL
 
 ICON_DIR = BASE_DIR / "assets" / "icons"
+
+# 운영자 커스텀 링크 오버라이드: {"PF308106": "https://예매페이지"} 형식
+LINK_OVERRIDES = {}
+_lo = BASE_DIR / "assets" / "link_overrides.json"
+if _lo.exists():
+    try:
+        LINK_OVERRIDES = json.loads(_lo.read_text(encoding="utf-8"))
+    except Exception:
+        LINK_OVERRIDES = {}
 BLOG_DIR = OUTPUT_DIR / "blog"
 BLUE, BLUE_D, YELLOW, INK = "#1259a6", "#0a3d78", "#ffc107", "#182234"
 NAV_ICONS = {"이번 호": "icon_8.png", "지난 호": "icon_11.png", "소개": "icon_7.png"}
@@ -54,10 +63,26 @@ def _css():
     .region-head h2 { font-size:24px; margin:0; color:#0a3d78; }
     .badge { background:#ffc107; color:#182234; font-weight:800; font-size:13px; padding:3px 10px; border-radius:14px; }
     .more { margin-left:auto; font-size:14px; }
-    .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:16px; }
+    .regions-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin:14px 0 4px; }
+    .region-block { border:1px solid #e3e8ef; border-top:3px solid #ffc107; padding:12px 14px; background:#fff; margin:0; }
+    .region-block .region-head { border-bottom:1px solid #dfe6ef; padding-bottom:6px; margin-bottom:10px; gap:8px; }
+    .region-block .region-head h2 { font-size:17px; }
+    .region-block .region-head img { height:22px; }
+    .region-block .badge { font-size:11px; padding:2px 8px; }
+    .region-block .grid { display:grid; grid-template-columns:1fr; gap:10px; margin-top:0; }
+    .region-block .card .cap { font-size:11.5px; padding:5px 8px; }
+    .region-block .empty { color:#8a95a5; font-size:12.5px; padding:8px 2px; }
+    .region-block .more { font-size:12px; }
+    @media (max-width:900px) { .regions-grid { grid-template-columns:repeat(2,1fr); } }
+    @media (max-width:640px) { .regions-grid { grid-template-columns:1fr; } }
+    .grid { display:grid; grid-template-columns:repeat(5,1fr); gap:8px 8px; margin-top:12px; }
+    .grid .card .cap { font-size:10.5px; padding:5px 6px; }
     .card { border:1px solid #e3e8ef; background:#fff; }
     .card img { width:100%; display:block; }
     .card .cap { padding:8px 10px; font-size:13px; font-weight:700; }
+    a.cardlink, figure.card a { display:block; }
+    figure.card a:hover img { opacity:.85; }
+    figure.card { margin:0; }
     ul.back { list-style:none; padding:0; margin:12px 0; }
     ul.back li { border-bottom:1px dotted #c9d2de; padding:9px 2px; display:flex; gap:10px; align-items:baseline; }
     ul.back .w { color:#0a3d78; font-weight:800; min-width:118px; }
@@ -93,10 +118,19 @@ def _post_page(region, week_label, plist, cards, out_path):
         except ValueError:
             continue
         rel_cards.append((f"../../{rel.as_posix()}", p.stem))
-    cells = "".join(
-        f'<figure class="card"><img src="{_e(src)}" alt="{_e(cap)}" loading="lazy">'
-        f'<figcaption class="cap">{_e(cap)}</figcaption></figure>'
-        for src, cap in rel_cards) or "<p>카드 준비 중입니다.</p>"
+    cells = ""
+    for (src_, cap), p in zip(rel_cards, cards):
+        id_code = Path(src_).stem.rsplit("_", 1)[-1]
+        link = LINK_OVERRIDES.get(id_code) or (
+            f"https://www.kopis.or.kr/por/db/pblprfr/prf_view.do?mt20id={id_code}"
+            if id_code else None)
+        img = f'<img src="{_e(src_)}" alt="{_e(cap)}" loading="lazy">'
+        wrap = (f'<a href="{_e(link)}" target="_blank" rel="noopener">{img}</a>'
+                if link else img)
+        cells += (f'<figure class="card">{wrap}'
+                  f'<figcaption class="cap">{_e(cap)}</figcaption></figure>')
+    if not rel_cards:
+        cells = "<p>카드 준비 중입니다.</p>"
     icon = REGION_ICON.get(region, "icon_8.png")
     out_path.write_text(f"""<!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
@@ -124,13 +158,13 @@ def _post_page(region, week_label, plist, cards, out_path):
 
 
 def _index(posts, week_label, by_region, cards_by_region):
-    region_order = ["부산", "울산", "경남", "서울", "대구", "인천", "광주", "대전", "세종", "경기", "강원", "충북", "충남", "전북", "전남", "경북", "제주"]
-    ordered = [r for r in region_order if r in by_region] + \
+    region_order = ["경기", "서울", "부산", "경남", "인천", "경북", "대구", "충남", "전남", "전북", "충북", "강원", "대전", "광주", "울산", "제주", "세종"]
+    ordered = list(region_order) + \
               [r for r in by_region if r not in region_order]
     sections = []
     for region in ordered:
-        plist = by_region[region]
-        cards = cards_by_region.get(region, [])[:6]
+        plist = by_region.get(region, [])
+        cards = cards_by_region.get(region, [])[:2]
         thumb_cells = []
         for c in cards:
             p = Path(c)
@@ -138,17 +172,26 @@ def _index(posts, week_label, by_region, cards_by_region):
                 rel = p.relative_to(OUTPUT_DIR)
             except ValueError:
                 continue
-            thumb_cells.append(f'<figure class="card"><img src="../{rel.as_posix()}" '
-                               f'alt="{_e(p.stem)}" loading="lazy">'
+            id_code = p.stem.rsplit("_", 1)[-1]
+            link = LINK_OVERRIDES.get(id_code) or (
+                f"https://www.kopis.or.kr/por/db/pblprfr/prf_view.do?mt20id={id_code}"
+                if id_code else None)
+            img = f'<img src="../{rel.as_posix()}" alt="{_e(p.stem)}" loading="lazy">'
+            wrap = (f'<a href="{_e(link)}" target="_blank" rel="noopener">{img}</a>'
+                    if link else img)
+            thumb_cells.append(f'<figure class="card">{wrap}'
                                f'<figcaption class="cap">{_e(p.stem[:22])}</figcaption></figure>')
         fname = f"{week_label.replace('.','').replace('~','-')}_{region}.html"
         icon = REGION_ICON.get(region, "icon_8.png")
+        has = len(plist) > 0
+        more = (f'<span class="more"><a href="blog/{_e(fname)}">전체 보기 →</a></span>'
+                if has else '')
+        cells = ''.join(thumb_cells) or '<div class="empty">이번 주 등록 공연이 없어요</div>'
         sections.append(f"""
-    <section class="region" id="region-{_e(region)}">
+    <section class="region region-block" id="region-{_e(region)}">
       <div class="region-head"><img src="icons/{icon}" alt="">
-        <h2>{_e(region)}</h2><span class="badge">{len(plist)}편</span>
-        <span class="more"><a href="blog/{_e(fname)}">지역 전체 보기 →</a></span></div>
-      <div class="grid">{''.join(thumb_cells)}</div>
+        <h2>{_e(region)}</h2><span class="badge">{len(plist)}편</span>{more}</div>
+      <div class="grid">{cells}</div>
     </section>""")
     back = "".join(
         f'<li><span class="w">{_e(m["week"])}</span>'
@@ -167,7 +210,7 @@ def _index(posts, week_label, by_region, cards_by_region):
     <div class="lede">{INTRO1}<br/>{INTRO2}</div>
     <img class="cover" src="../cover_this_week.png" alt="{_e(week_label)} 공연 모음 커버">
   </div>
-  {''.join(sections)}
+  <div class="regions-grid">{''.join(sections)}</div>
   <section class="region" id="archive">
     <div class="region-head"><h2>지난 호</h2><span class="badge">BACK ISSUES</span></div>
     <ul class="back">{back or '<li><span class="w">-</span>첫 호입니다. 매주 일요일에 새 호가 발행됩니다.</li>'}</ul>
@@ -206,7 +249,7 @@ def build(rows, week_label, cards_by_region=None):
     by_region = {}
     for r in rows:
         by_region.setdefault(r.get("region") or "기타", []).append(r)
-    region_order = ["부산", "울산", "경남", "서울", "대구", "인천", "광주", "대전", "세종", "경기", "강원", "충북", "충남", "전북", "전남", "경북", "제주"]     # 표시 순서 고정
+    region_order = ["경기", "서울", "부산", "경남", "인천", "경북", "대구", "충남", "전남", "전북", "충북", "강원", "대전", "광주", "울산", "제주", "세종"]     # 표시 순서 고정
     regions = [r for r in region_order if r in by_region] + \
               [r for r in by_region if r not in region_order]
     for region in regions:
@@ -217,7 +260,7 @@ def build(rows, week_label, cards_by_region=None):
         _post_page(region, week_label, plist, cards_by_region.get(region, []), blog_sub / fname)
         posts.append({"week": week_label, "region": region, "file": f"blog/{fname}",
                       "count": len(plist)})
-    region_order = ["부산", "울산", "경남", "서울", "대구", "인천", "광주", "대전", "세종", "경기", "강원", "충북", "충남", "전북", "전남", "경북", "제주"]
+    region_order = ["경기", "서울", "부산", "경남", "인천", "경북", "대구", "충남", "전남", "전북", "충북", "강원", "대전", "광주", "울산", "제주", "세종"]
     posts.sort(key=lambda m: (m["week"],
         region_order.index(m["region"]) if m["region"] in region_order else 99,
         m["region"]))
