@@ -1,0 +1,80 @@
+[
+ {
+  "week": "12.15~12.21",
+  "region": "경기",
+  "file": "blog/1215-1221_경기.html",
+  "count": 23
+ },
+ {
+  "week": "12.15~12.21",
+  "region": "서울",
+  "file": "blog/1215-1221_서울.html",
+  "count": 23
+ },
+ {
+  "week": "12.15~12.21",
+  "region": "부산",
+  "file": "blog/1215-1221_부산.html",
+  "count": 36
+ },
+ {
+  "week": "12.15~12.21",
+  "region": "경남",
+  "file": "blog/1215-1221_경남.html",
+  "count": 36
+ },
+ {
+  "week": "12.15~12.21",
+  "region": "인천",
+  "file": "blog/1215-1221_인천.html",
+  "count": 34
+ },
+ {
+  "week": "12.15~12.21",
+  "region": "경북",
+  "file": "blog/1215-1221_경북.html",
+  "count": 21
+ },
+ {
+  "week": "12.15~12.21",
+  "region": "대구",
+  "file": "blog/1215-1221_대구.html",
+  "count": 35
+ },
+ {
+  "week": "12.15~12.21",
+  "region": "충남",
+  "file": "blog/1215-1221_충남.html",
+  "count": 15
+ },
+ {
+  "week": "12.15~12.21",
+  "region": "전북",
+  "file": "blog/1215-1221_전북.html",
+  "count": 22
+ },
+ {
+  "week": "12.15~12.21",
+  "region": "충북",
+  "file": "blog/1215-1221_충북.html",
+  "count": 19
+ },
+ {
+  "week": "12.15~12.21",
+  "region": "강원",
+  "file": "blog/1215-1221_강원.html",
+  "count": 26
+ },
+ {
+  "week": "12.15~12.21",
+  "region": "대전",
+  "file": "blog/1215-1221_대전.html",
+  "count": 32
+ },
+ {
+  "week": "12.15~12.21",
+  "region": "울산",
+  "file": "blog/1215-1221_울산.html",
+  "count": 13
+ }
+]
