@@ -14,6 +14,9 @@ ICON_DIR = BASE_DIR / "assets" / "icons"
 REGION_THUMB_DIR = BASE_DIR / "assets" / "region_thumbs"   # assets/region_thumbs/{지역}.jpg
 # 검색엔진에 알릴 실제 주소. 커스텀 도메인 연결 후 "https://www.articket.kr" 로 바꾸거나
 # 워크플로 env 에 SITE_URL 을 넣으면 된다.
+# 카드 클릭 목적지: "naver" = 공연명으로 예매처 검색(KOPIS 상세가 개편 후 빈 화면이라 기본값)
+#                      "kopis" = KOPIS 공식 상세 페이지
+LINK_MODE = os.environ.get("LINK_MODE", "naver").strip().lower()
 SITE_URL = os.environ.get("SITE_URL", "https://peregrino1028.github.io/Articket").rstrip("/")
 
 # 운영자 커스텀 링크 오버라이드: {"PF308106": "https://예매페이지"} 형식
@@ -48,6 +51,45 @@ def _thumb_for(region):
         if f.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp") and region in f.stem:
             return f
     return None
+
+
+def _title_of(stem):
+    """카드 파일명에서 공연명만 추출(날짜·확장자·공연ID 제거, 말줄임 없음)."""
+    t = str(stem)
+    t = re.sub(r"^\d{4}-\d{2}-\d{2}[_-]?", "", t)
+    t = re.sub(r"_[A-Z]{2}\d{6}$", "", t)
+    return t.replace("_", " ").strip()
+
+
+def _link_for(stem):
+    """카드 클릭 링크. assets/link_overrides.json 이 있으면 그 주소를 우선 사용."""
+    from urllib.parse import quote
+    id_code = str(stem).rsplit("_", 1)[-1]
+    if id_code in LINK_OVERRIDES:
+        return LINK_OVERRIDES[id_code]
+    if LINK_MODE == "kopis":
+        return (f"https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?mt20id={id_code}"
+                if id_code else None)
+    title = _title_of(stem)
+    if not title:
+        return None
+    return f"https://search.naver.com/search.naver?query={quote(title + ' 예매')}"
+
+
+def _migrate_links(txt):
+    """이전 호 페이지에 박힌 옛 KOPIS 링크를 현재 링크 방식으로 바꾼다."""
+    def repl(m):
+        block = m.group(0)
+        sm = re.search(r'src="([^"]+\.(?:png|jpg|jpeg))"', block)
+        if not sm:
+            return block
+        link = _link_for(Path(sm.group(1)).stem)
+        if not link:
+            return block
+        return re.sub(r'<a href="[^"]*"[^>]*>',
+                      f'<a href="{html.escape(link)}" target="_blank" rel="noopener">',
+                      block, count=1)
+    return re.sub(r'<figure class="card">.*?</figure>', repl, txt, flags=re.S)
 
 
 def _pretty(stem):
@@ -167,10 +209,7 @@ def _post_page(region, week_label, plist, cards, out_path):
         rel_cards.append((f"../../{rel.as_posix()}", p.stem))
     cells = ""
     for (src_, cap), p in zip(rel_cards, cards):
-        id_code = Path(src_).stem.rsplit("_", 1)[-1]
-        link = LINK_OVERRIDES.get(id_code) or (
-            f"https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?mt20id={id_code}"
-            if id_code else None)
+        link = _link_for(Path(src_).stem)
         img = f'<img src="{_e(src_)}" alt="{_e(cap)}" loading="lazy">'
         wrap = (f'<a href="{_e(link)}" target="_blank" rel="noopener">{img}</a>'
                 if link else img)
@@ -233,10 +272,7 @@ def _index(posts, week_label, by_region, cards_by_region):
                 rel = p.relative_to(OUTPUT_DIR)
             except ValueError:
                 continue
-            id_code = p.stem.rsplit("_", 1)[-1]
-            link = LINK_OVERRIDES.get(id_code) or (
-                f"https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?mt20id={id_code}"
-                if id_code else None)
+            link = _link_for(p.stem)
             img = f'<img src="../{rel.as_posix()}" alt="{_e(p.stem)}" loading="lazy">'
             wrap = (f'<a href="{_e(link)}" target="_blank" rel="noopener">{img}</a>'
                     if link else img)
@@ -308,16 +344,16 @@ def build(rows, week_label, cards_by_region=None):
         except Exception:
             prev_posts = []
         for m in prev_posts:
-            src = Path(prev_dir, Path(m["file"]).name)
+            if m.get("week") == week_label:      # 이번 주 페이지는 항상 새로 만든다
+                continue
+            src = Path(prev_dir) / m["file"]      # gh_prev/output/blog/blog/xxx.html
+            if not src.exists():
+                src = Path(prev_dir, Path(m["file"]).name)
             if src.exists():
                 dst = blog_sub / Path(m["file"]).name
                 try:
-                    txt = src.read_text(encoding="utf-8")
-                    if "prf_view.do" in txt:
-                        txt = txt.replace("prf_view.do", "pblprfrView.do")
-                        dst.write_text(txt, encoding="utf-8")
-                    else:
-                        shutil.copy(src, dst)
+                    txt = _migrate_links(src.read_text(encoding="utf-8"))
+                    dst.write_text(txt, encoding="utf-8")
                 except Exception:
                     shutil.copy(src, dst)
                 posts.append(m)
