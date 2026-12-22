@@ -14,9 +14,10 @@ ICON_DIR = BASE_DIR / "assets" / "icons"
 REGION_THUMB_DIR = BASE_DIR / "assets" / "region_thumbs"   # assets/region_thumbs/{지역}.jpg
 # 검색엔진에 알릴 실제 주소. 커스텀 도메인 연결 후 "https://www.articket.kr" 로 바꾸거나
 # 워크플로 env 에 SITE_URL 을 넣으면 된다.
-# 카드 클릭 목적지: "naver" = 공연명으로 예매처 검색(KOPIS 상세가 개편 후 빈 화면이라 기본값)
-#                      "kopis" = KOPIS 공식 상세 페이지
-LINK_MODE = os.environ.get("LINK_MODE", "naver").strip().lower()
+# 카드 클릭 목적지: "kopis" = KOPIS 공식 상세 페이지(기본값)
+#                      "naver" = 공연명으로 예매처 검색(대체용)
+LINK_MODE_DEFAULT = "kopis"
+LINK_MODE = os.environ.get("LINK_MODE", LINK_MODE_DEFAULT).strip().lower()
 SITE_URL = os.environ.get("SITE_URL", "https://peregrino1028.github.io/Articket").rstrip("/")
 
 # 운영자 커스텀 링크 오버라이드: {"PF308106": "https://예매페이지"} 형식
