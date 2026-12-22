@@ -310,7 +310,16 @@ def build(rows, week_label, cards_by_region=None):
         for m in prev_posts:
             src = Path(prev_dir, Path(m["file"]).name)
             if src.exists():
-                shutil.copy(src, blog_sub / Path(m["file"]).name)
+                dst = blog_sub / Path(m["file"]).name
+                try:
+                    txt = src.read_text(encoding="utf-8")
+                    if "prf_view.do" in txt:
+                        txt = txt.replace("prf_view.do", "pblprfrView.do")
+                        dst.write_text(txt, encoding="utf-8")
+                    else:
+                        shutil.copy(src, dst)
+                except Exception:
+                    shutil.copy(src, dst)
                 posts.append(m)
 
     have = {(m["week"], m["region"]) for m in posts}
