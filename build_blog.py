@@ -6,11 +6,15 @@
 - posts.json                지난 호 인덱스 — Actions가 gh-pages 이전 아카이브와 병합해 축적
 디자인: 잡지형 · 화이트 + 블루 + 옐로우 · 운영자 제공 아이콘(assets/icons/)
 """
-import os, json, html, shutil
+import os, json, html, re, shutil
 from pathlib import Path
 from config import OUTPUT_DIR, BASE_DIR, BRAND_URL
 
 ICON_DIR = BASE_DIR / "assets" / "icons"
+REGION_THUMB_DIR = BASE_DIR / "assets" / "region_thumbs"   # assets/region_thumbs/{지역}.jpg
+# 검색엔진에 알릴 실제 주소. 커스텀 도메인 연결 후 "https://www.articket.kr" 로 바꾸거나
+# 워크플로 env 에 SITE_URL 을 넣으면 된다.
+SITE_URL = os.environ.get("SITE_URL", "https://peregrino1028.github.io/Articket").rstrip("/")
 
 # 운영자 커스텀 링크 오버라이드: {"PF308106": "https://예매페이지"} 형식
 LINK_OVERRIDES = {}
@@ -30,6 +34,43 @@ INTRO2 = "감동에 재미를 결합시켜 드리겠습니다."
 
 def _e(s):
     return html.escape(str(s or ""))
+
+
+def _thumb_for(region):
+    """assets/region_thumbs/ 에서 지역 썸네일을 찾는다. {지역}.jpg|png 우선, 없으면 파일명에 지역명 포함."""
+    if not REGION_THUMB_DIR.exists():
+        return None
+    for ext in ("jpg", "jpeg", "png", "JPG", "JPEG", "PNG", "webp", "WEBP"):
+        f = REGION_THUMB_DIR / f"{region}.{ext}"
+        if f.exists():
+            return f
+    for f in sorted(REGION_THUMB_DIR.iterdir()):
+        if f.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp") and region in f.stem:
+            return f
+    return None
+
+
+def _pretty(stem):
+    """카드 파일명 → 표지용 짧은 캡션 (앞 날짜·끝 공연ID 제거)."""
+    t = str(stem)
+    t = re.sub(r"^\d{4}-\d{2}-\d{2}[_-]?", "", t)
+    t = re.sub(r"_[A-Z]{2}\d{6}$", "", t)
+    t = t.replace("_", " ").strip()
+    return t if len(t) <= 20 else t[:19].rstrip() + "…"
+
+
+def _seo(title, desc, path):
+    url = f"{SITE_URL}/{path.lstrip('/')}"
+    img = f"{SITE_URL}/output/cover_this_week.png"
+    return (f'<meta name="description" content="{_e(desc)}">'
+            f'<link rel="canonical" href="{_e(url)}">'
+            f'<meta property="og:type" content="website">'
+            f'<meta property="og:site_name" content="ARTICKET">'
+            f'<meta property="og:title" content="{_e(title)}">'
+            f'<meta property="og:description" content="{_e(desc)}">'
+            f'<meta property="og:url" content="{_e(url)}">'
+            f'<meta property="og:image" content="{_e(img)}">'
+            f'<meta name="twitter:card" content="summary_large_image">')
 
 
 def _css():
@@ -63,18 +104,24 @@ def _css():
     .region-head h2 { font-size:24px; margin:0; color:#0a3d78; }
     .badge { background:#ffc107; color:#182234; font-weight:800; font-size:13px; padding:3px 10px; border-radius:14px; }
     .more { margin-left:auto; font-size:14px; }
-    .regions-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin:14px 0 4px; }
-    .region-block { border:1px solid #e3e8ef; border-top:3px solid #ffc107; padding:12px 14px; background:#fff; margin:0; }
-    .region-block .region-head { border-bottom:1px solid #dfe6ef; padding-bottom:6px; margin-bottom:10px; gap:8px; }
-    .region-block .region-head h2 { font-size:17px; }
-    .region-block .region-head img { height:22px; }
-    .region-block .badge { font-size:11px; padding:2px 8px; }
-    .region-block .grid { display:grid; grid-template-columns:1fr; gap:10px; margin-top:0; }
-    .region-block .card .cap { font-size:11.5px; padding:5px 8px; }
-    .region-block .empty { color:#8a95a5; font-size:12.5px; padding:8px 2px; }
-    .region-block .more { font-size:12px; }
-    @media (max-width:900px) { .regions-grid { grid-template-columns:repeat(2,1fr); } }
-    @media (max-width:640px) { .regions-grid { grid-template-columns:1fr; } }
+    .regions-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:14px 12px; margin:14px 0 4px; }
+    .region-block { border:1px solid #e3e8ef; border-top:3px solid #ffc107; padding:9px 10px 10px; background:#fff; margin:0; }
+    .region-block .region-head { border-bottom:1px solid #dfe6ef; padding-bottom:5px; margin-bottom:8px; gap:5px; flex-wrap:wrap; }
+    .region-block .region-head h2 { font-size:14.5px; }
+    .region-block .region-head img { height:17px; }
+    .region-block .badge { font-size:10px; padding:1px 6px; border-radius:10px; }
+    .region-block .grid { display:grid; grid-template-columns:1fr; gap:8px; margin-top:0; }
+    .region-block .card .cap { font-size:10px; padding:4px 5px; line-height:1.35; font-weight:600;
+      display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+    .region-block .rthumb { width:100%; aspect-ratio:1/1; object-fit:cover; display:block; border:1px solid #e6ebf2; }
+    .region-block a.rthumblink { display:block; }
+    .region-block a.rthumblink:hover .rthumb { opacity:.88; }
+    .region-block .noevent { color:#8a95a5; font-size:10.5px; margin-top:5px; text-align:center; }
+    .region-block .empty { color:#8a95a5; font-size:11.5px; padding:6px 2px; }
+    .region-block .more { font-size:10.5px; margin-left:auto; white-space:nowrap; }
+    @media (max-width:1100px) { .regions-grid { grid-template-columns:repeat(4,1fr); } }
+    @media (max-width:900px) { .regions-grid { grid-template-columns:repeat(3,1fr); } }
+    @media (max-width:640px) { .regions-grid { grid-template-columns:repeat(2,1fr); } }
     .grid { display:grid; grid-template-columns:repeat(5,1fr); gap:8px 8px; margin-top:12px; }
     .grid .card .cap { font-size:10.5px; padding:5px 6px; }
     .card { border:1px solid #e3e8ef; background:#fff; }
@@ -122,7 +169,7 @@ def _post_page(region, week_label, plist, cards, out_path):
     for (src_, cap), p in zip(rel_cards, cards):
         id_code = Path(src_).stem.rsplit("_", 1)[-1]
         link = LINK_OVERRIDES.get(id_code) or (
-            f"https://www.kopis.or.kr/por/db/pblprfr/prf_view.do?mt20id={id_code}"
+            f"https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?mt20id={id_code}"
             if id_code else None)
         img = f'<img src="{_e(src_)}" alt="{_e(cap)}" loading="lazy">'
         wrap = (f'<a href="{_e(link)}" target="_blank" rel="noopener">{img}</a>'
@@ -135,7 +182,10 @@ def _post_page(region, week_label, plist, cards, out_path):
     out_path.write_text(f"""<!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{_e(week_label)} {_e(region)} 공연 소식 — 아티켓</title><style>{_css()}</style></head>
+<title>{_e(week_label)} {_e(region)} 공연 소식 — 아티켓</title>{_seo(
+      f"{week_label} {region} 공연 소식 — 아티켓",
+      f"{week_label} {region} 지역 공연 소식 {len(plist)}편. 콘서트·클래식·연극·페스티벌 일정과 장소를 한눈에.",
+      f"output/blog/blog/{week_label.replace('.','').replace('~','-')}_{region}.html")}<style>{_css()}</style></head>
 <body>{_masthead(week_label)}
 <div class="wrap">
   <div class="hero">
@@ -164,8 +214,19 @@ def _index(posts, week_label, by_region, cards_by_region):
     sections = []
     for region in ordered:
         plist = by_region.get(region, [])
-        cards = cards_by_region.get(region, [])[:2]
+        cards = cards_by_region.get(region, [])[:1]
+        fname = f"{week_label.replace('.','').replace('~','-')}_{region}.html"
         thumb_cells = []
+        rthumb = _thumb_for(region)
+        if rthumb:
+            href = f"blog/{fname}" if len(plist) > 0 else None
+            img = (f'<img class="rthumb" src="thumbs/{_e(rthumb.name)}" '
+                   f'alt="{_e(region)} 공연 소식" loading="lazy">')
+            thumb_cells.append(
+                f'<a class="rthumblink" href="{_e(href)}">{img}</a>' if href else img)
+            if not plist:
+                thumb_cells.append('<div class="noevent">이번 주 등록 공연이 없어요</div>')
+            cards = []
         for c in cards:
             p = Path(c)
             try:
@@ -174,14 +235,13 @@ def _index(posts, week_label, by_region, cards_by_region):
                 continue
             id_code = p.stem.rsplit("_", 1)[-1]
             link = LINK_OVERRIDES.get(id_code) or (
-                f"https://www.kopis.or.kr/por/db/pblprfr/prf_view.do?mt20id={id_code}"
+                f"https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?mt20id={id_code}"
                 if id_code else None)
             img = f'<img src="../{rel.as_posix()}" alt="{_e(p.stem)}" loading="lazy">'
             wrap = (f'<a href="{_e(link)}" target="_blank" rel="noopener">{img}</a>'
                     if link else img)
             thumb_cells.append(f'<figure class="card">{wrap}'
-                               f'<figcaption class="cap">{_e(p.stem[:22])}</figcaption></figure>')
-        fname = f"{week_label.replace('.','').replace('~','-')}_{region}.html"
+                               f'<figcaption class="cap">{_e(_pretty(p.stem))}</figcaption></figure>')
         icon = REGION_ICON.get(region, "icon_8.png")
         has = len(plist) > 0
         more = (f'<span class="more"><a href="blog/{_e(fname)}">전체 보기 →</a></span>'
@@ -201,7 +261,10 @@ def _index(posts, week_label, by_region, cards_by_region):
     BLOG_DIR.joinpath("index.html").write_text(f"""<!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>아티켓 매거진 — {_e(week_label)}</title><style>{_css()}</style></head>
+<title>아티켓 매거진 — {_e(week_label)} 공연 소식</title>{_seo(
+      f"아티켓 매거진 — {week_label} 공연 소식",
+      f"{week_label} 전국 17개 시·도 공연 소식. 콘서트·클래식·연극·페스티벌을 지역별로 모아 매주 발행합니다.",
+      "output/blog/")}<style>{_css()}</style></head>
 <body>{_masthead(week_label)}
 <div class="wrap">
   <div class="hero" id="thisweek">
@@ -228,6 +291,11 @@ def build(rows, week_label, cards_by_region=None):
         (BLOG_DIR / "icons").mkdir(parents=True, exist_ok=True)
         for p in ICON_DIR.glob("*.png"):
             shutil.copy(p, BLOG_DIR / "icons" / p.name)
+    if REGION_THUMB_DIR.exists():
+        (BLOG_DIR / "thumbs").mkdir(parents=True, exist_ok=True)
+        for p_ in REGION_THUMB_DIR.iterdir():
+            if p_.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp"):
+                shutil.copy(p_, BLOG_DIR / "thumbs" / p_.name)
     blog_sub = BLOG_DIR / "blog"
     blog_sub.mkdir(parents=True, exist_ok=True)
     week_key = week_label.replace(".", "").replace("~", "-")
@@ -267,5 +335,26 @@ def build(rows, week_label, cards_by_region=None):
     (BLOG_DIR / "posts.json").write_text(
         json.dumps(posts, ensure_ascii=False, indent=1), encoding="utf-8")
     _index(posts, week_label, by_region, cards_by_region)
+    _sitemap(posts)
     print(f"  [blog] 매거진 생성: 표지 1 + 주간호 {len(by_region)}편 "
           f"(누적 {len(posts)}편) → output/blog/")
+
+def _sitemap(posts):
+    """검색엔진 제출용 sitemap.xml + robots.txt (output/blog/ 에 생성)."""
+    from datetime import date
+    today = date.today().isoformat()
+    urls = [(f"{SITE_URL}/output/blog/", today, "1.0")]
+    for m in posts:
+        urls.append((f"{SITE_URL}/output/blog/{m['file']}", today, "0.8"))
+    body = "".join(
+        f"<url><loc>{_e(u)}</loc><lastmod>{d}</lastmod>"
+        f"<changefreq>weekly</changefreq><priority>{p}</priority></url>"
+        for u, d, p in urls)
+    (BLOG_DIR / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+        + body + "</urlset>", encoding="utf-8")
+    (BLOG_DIR / "robots.txt").write_text(
+        "User-agent: *\nAllow: /\n\nSitemap: "
+        f"{SITE_URL}/output/blog/sitemap.xml\n", encoding="utf-8")
+    print(f"  [blog] sitemap.xml + robots.txt 생성 ({len(urls)} URL)")
