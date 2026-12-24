@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12.15~12.21 경기 공연 소식 — 아티켓</title><style>
+    * { box-sizing: border-box; }
+    body { margin:0; background:#fff; color:#182234;
+      font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif; line-height:1.75; }
+    a { color:#0a3d78; text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .wrap { max-width:980px; margin:0 auto; padding:0 24px; }
+    .masthead { border-bottom:3px double #0a3d78; }
+    .masthead .wrap { display:flex; align-items:center; gap:14px; padding:18px 24px; }
+    .masthead img { height:54px; }
+    .wordmark { font-size:26px; font-weight:800; color:#0a3d78; letter-spacing:1px; }
+    .wordmark small { color:#c79100; font-size:15px; font-weight:700; margin-left:6px; }
+    .issue-date { margin-left:auto; font-size:13px; color:#667; }
+    nav { background:#0a3d78; }
+    nav .wrap { display:flex; gap:28px; padding:11px 24px; }
+    nav a { color:#fff; font-weight:700; font-size:14px; display:flex; align-items:center; gap:7px; }
+    nav img { height:20px; filter:brightness(0) invert(1); }
+    .hero { padding:34px 0 8px; }
+    .kicker { color:#0a3d78; font-weight:800; letter-spacing:2px; font-size:13px; }
+    .kicker::before { content:''; display:inline-block; width:34px; height:5px; background:#ffc107;
+      margin-right:10px; vertical-align:middle; }
+    h1.headline { font-size:34px; line-height:1.35; margin:10px 0 6px; color:#182234; }
+    .lede { border-left:5px solid #ffc107; padding-left:14px; color:#3a4658; font-size:15.5px; }
+    .cover { width:100%; border:1px solid #e3e8ef; margin:18px 0 4px; }
+    section.region { margin:40px 0 8px; }
+    .region-head { display:flex; align-items:baseline; gap:12px; border-bottom:2px solid #182234; padding-bottom:8px; }
+    .region-head img { height:30px; align-self:center; }
+    .region-head h2 { font-size:24px; margin:0; color:#0a3d78; }
+    .badge { background:#ffc107; color:#182234; font-weight:800; font-size:13px; padding:3px 10px; border-radius:14px; }
+    .more { margin-left:auto; font-size:14px; }
+    .regions-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin:14px 0 4px; }
+    .region-block { border:1px solid #e3e8ef; border-top:3px solid #ffc107; padding:12px 14px; background:#fff; margin:0; }
+    .region-block .region-head { border-bottom:1px solid #dfe6ef; padding-bottom:6px; margin-bottom:10px; gap:8px; }
+    .region-block .region-head h2 { font-size:17px; }
+    .region-block .region-head img { height:22px; }
+    .region-block .badge { font-size:11px; padding:2px 8px; }
+    .region-block .grid { display:grid; grid-template-columns:1fr; gap:10px; margin-top:0; }
+    .region-block .card .cap { font-size:11.5px; padding:5px 8px; }
+    .region-block .empty { color:#8a95a5; font-size:12.5px; padding:8px 2px; }
+    .region-block .more { font-size:12px; }
+    @media (max-width:900px) { .regions-grid { grid-template-columns:repeat(2,1fr); } }
+    @media (max-width:640px) { .regions-grid { grid-template-columns:1fr; } }
+    .grid { display:grid; grid-template-columns:repeat(5,1fr); gap:8px 8px; margin-top:12px; }
+    .grid .card .cap { font-size:10.5px; padding:5px 6px; }
+    .card { border:1px solid #e3e8ef; background:#fff; }
+    .card img { width:100%; display:block; }
+    .card .cap { padding:8px 10px; font-size:13px; font-weight:700; }
+    a.cardlink, figure.card a { display:block; }
+    figure.card a:hover img { opacity:.85; }
+    figure.card { margin:0; }
+    ul.back { list-style:none; padding:0; margin:12px 0; }
+    ul.back li { border-bottom:1px dotted #c9d2de; padding:9px 2px; display:flex; gap:10px; align-items:baseline; }
+    ul.back .w { color:#0a3d78; font-weight:800; min-width:118px; }
+    .about { background:#f4f7fb; border-top:4px solid #ffc107; margin-top:46px; padding:26px 0; }
+    .about p { margin:4px 0; font-size:15.5px; }
+    footer { padding:18px 0 34px; color:#7a8698; font-size:13px; }
+    .backlink { display:inline-block; margin:16px 0; font-weight:700; }
+    @media (max-width:640px) { .grid { grid-template-columns:repeat(2,1fr); } h1.headline { font-size:25px; } }
+    </style></head>
+<body>
+    <div class="masthead"><div class="wrap"><img src="icons/icon_1.png" alt="ARTICKET">
+      <div class="wordmark">ARTICKET<small>MAGAZINE</small></div>
+      <div class="issue-date">12.15~12.21 호</div></div></div>
+    <nav><div class="wrap"><a href="#thisweek"><img src="icons/icon_8.png" alt="">이번 호</a><a href="#archive"><img src="icons/icon_11.png" alt="">지난 호</a><a href="#about"><img src="icons/icon_7.png" alt="">소개</a></div></nav>
+<div class="wrap">
+  <div class="hero">
+    <div class="kicker">WEEKLY ISSUE · 12.15~12.21</div>
+    <h1 class="headline">경기 공연 소식</h1>
+    <div class="lede">아티켓_ ART + Ticket을 결합한 단어.<br/>감동에 재미를 결합시켜 드리겠습니다.</div>
+  </div>
+  <section class="region">
+    <div class="region-head"><img src="icons/icon_8.png" alt="">
+      <h2>경기</h2><span class="badge">23편</span>
+      <span class="more"><a href="../index.html">← 표지로</a></span></div>
+    <div class="grid"><figure class="card"><a href="https://www.kopis.or.kr/por/db/pblprfr/prf_view.do?mt20id=PF307948" target="_blank" rel="noopener"><img src="../../경기/2026-12-05_제1회_꿈의_마을_캐롤_대회_[김포]_PF307948.png" alt="2026-12-05_제1회_꿈의_마을_캐롤_대회_[김포]_PF307948" loading="lazy"></a><figcaption class="cap">2026-12-05_제1회_꿈의_마을_캐롤_대회_[김포]_PF307948</figcaption></figure><figure class="card"><a href="https://www.kopis.or.kr/por/db/pblprfr/prf_view.do?mt20id=PF308913" target="_blank" rel="noopener"><img src="../../경기/2026-12-10_뚝딱하니_어흥!_[성남]_PF308913.png" alt="2026-12-10_뚝딱하니_어흥!_[성남]_PF308913" loading="lazy"></a><figcaption class="cap">2026-12-10_뚝딱하니_어흥!_[성남]_PF308913</figcaption></figure><figure class="card"><a href="https://www.kopis.or.kr/por/db/pblprfr/prf_view.do?mt20id=PF308321" target="_blank" rel="noopener"><img src="../../경기/2026-12-12_산타의_웃음_선물_[의정부]_PF308321.png" alt="2026-12-12_산타의_웃음_선물_[의정부]_PF308321" loading="lazy"></a><figcaption class="cap">2026-12-12_산타의_웃음_선물_[의정부]_PF308321</figcaption></figure><figure class="card"><a href="https://www.kopis.or.kr/por/db/pblprfr/prf_view.do?mt20id=PF307945" target="_blank" rel="noopener"><img src="../../경기/2026-12-12_스크루지_크리스마스의_기적_[광명]_PF307945.png" alt="2026-12-12_스크루지_크리스마스의_기적_[광명]_PF307945" loading="lazy"></a><figcaption class="cap">2026-12-12_스크루지_크리스마스의_기적_[광명]_PF307945</figcaption></figure><figure class="card"><a href="https://www.kopis.or.kr/por/db/pblprfr/prf_view.do?mt20id=PF308136" target="_blank" rel="noopener"><img src="../../경기/2026-12-16_제5회_제이라이크댄스_정기공연_ODYSSEY_PF308136.png" alt="2026-12-16_제5회_제이라이크댄스_정기공연_ODYSSEY_PF308136" loading="lazy"></a><figcaption class="cap">2026-12-16_제5회_제이라이크댄스_정기공연_ODYSSEY_PF308136</figcaption></figure><figure class="card"><a href="https://www.kopis.or.kr/por/db/pblprfr/prf_view.do?mt20id=PF308791" target="_blank" rel="noopener"><img src="../../경기/2026-12-17_제3회_경기_대학생_뮤지컬_페스티벌,_록키호_PF308791.png" alt="2026-12-17_제3회_경기_대학생_뮤지컬_페스티벌,_록키호_PF308791" loading="lazy"></a><figcaption class="cap">2026-12-17_제3회_경기_대학생_뮤지컬_페스티벌,_록키호_PF308791</figcaption></figure><figure class="card"><a href="https://www.kopis.or.kr/por/db/pblprfr/prf_view.do?mt20id=PF308099" target="_blank" rel="noopener"><img src="../../경기/2026-12-17_제28회_창단_20주년_기념_소사필하모닉오케_PF308099.png" alt="2026-12-17_제28회_창단_20주년_기념_소사필하모닉오케_PF308099" loading="lazy"></a><figcaption class="cap">2026-12-17_제28회_창단_20주년_기념_소사필하모닉오케_PF308099</figcaption></figure><figure class="card"><a href="https://www.kopis.or.kr/por/db/pblprfr/prf_view.do?mt20id=PF307701" target="_blank" rel="noopener"><img src="../../경기/2026-12-17_정형일_Ballet_Creative,_호두까_PF307701.png" alt="2026-12-17_정형일_Ballet_Creative,_호두까_PF307701" loading="lazy"></a><figcaption class="cap">2026-12-17_정형일_Ballet_Creative,_호두까_PF307701</figcaption></figure><figure class="card"><a href="https://www.kopis.or.kr/por/db/pblprfr/prf_view.do?mt20id=PF307619" target="_blank" rel="noopener"><img src="../../경기/2026-12-17_경기청년예술기회무대,_혼례잔치_[수원]_PF307619.png" alt="2026-12-17_경기청년예술기회무대,_혼례잔치_[수원]_PF307619" loading="lazy"></a><figcaption class="cap">2026-12-17_경기청년예술기회무대,_혼례잔치_[수원]_PF307619</figcaption></figure><figure class="card"><a href="https://www.kopis.or.kr/por/db/pblprfr/prf_view.do?mt20id=PF308856" target="_blank" rel="noopener"><img src="../../경기/2026-12-18_DION_CONCERT,_DION_THE_F_PF308856.png" alt="2026-12-18_DION_CONCERT,_DION_THE_F_PF308856" loading="lazy"></a><figcaption class="cap">2026-12-18_DION_CONCERT,_DION_THE_F_PF308856</figcaption></figure><figure class="card"><a href="https://www.kopis.or.kr/por/db/pblprfr/prf_view.do?mt20id=PF308275" target="_blank" rel="noopener"><img src="../../경기/2026-12-18_꿈의_오케스트라_안산_안녕_!_오케스트라_정_PF308275.png" alt="2026-12-18_꿈의_오케스트라_안산_안녕_!_오케스트라_정_PF308275" loading="lazy"></a><figcaption class="cap">2026-12-18_꿈의_오케스트라_안산_안녕_!_오케스트라_정_PF308275</figcaption></figure><figure class="card"><a href="https://www.kopis.or.kr/por/db/pblprfr/prf_view.do?mt20id=PF307946" target="_blank" rel="noopener"><img src="../../경기/2026-12-18_GRAVITY_[고양]_PF307946.png" alt="2026-12-18_GRAVITY_[고양]_PF307946" loading="lazy"></a><figcaption class="cap">2026-12-18_GRAVITY_[고양]_PF307946</figcaption></figure><figure class="card"><a href="https://www.kopis.or.kr/por/db/pblprfr/prf_view.do?mt20id=PF307921" target="_blank" rel="noopener"><img src="../../경기/2026-12-18_한국음악_오케스트라_바론_마스터피스_시리즈_PF307921.png" alt="2026-12-18_한국음악_오케스트라_바론_마스터피스_시리즈_PF307921" loading="lazy"></a><figcaption class="cap">2026-12-18_한국음악_오케스트라_바론_마스터피스_시리즈_PF307921</figcaption></figure><figure class="card"><a href="https://www.kopis.or.kr/por/db/pblprfr/prf_view.do?mt20id=PF307640" target="_blank" rel="noopener"><img src="../../경기/2026-12-18_파주윈드오케스트라와_함께하는_송년_음악회_[_PF307640.png" alt="2026-12-18_파주윈드오케스트라와_함께하는_송년_음악회_[_PF307640" loading="lazy"></a><figcaption class="cap">2026-12-18_파주윈드오케스트라와_함께하는_송년_음악회_[_PF307640</figcaption></figure><figure class="card"><a href="https://www.kopis.or.kr/por/db/pblprfr/prf_view.do?mt20id=PF307597" target="_blank" rel="noopener"><img src="../../경기/2026-12-19_타쇼타임_vol8._맥_리듬의_맥_[용인]_PF307597.png" alt="2026-12-19_타쇼타임_vol8._맥_리듬의_맥_[용인]_PF307597" loading="lazy"></a><figcaption class="cap">2026-12-19_타쇼타임_vol8._맥_리듬의_맥_[용인]_PF307597</figcaption></figure><figure class="card"><a href="https://www.kopis.or.kr/por/db/pblprfr/prf_view.do?mt20id=PF307554" target="_blank" rel="noopener"><img src="../../경기/2026-12-19_신데렐라_[부천]_PF307554.png" alt="2026-12-19_신데렐라_[부천]_PF307554" loading="lazy"></a><figcaption class="cap">2026-12-19_신데렐라_[부천]_PF307554</figcaption></figure><figure class="card"><a href="https://www.kopis.or.kr/por/db/pblprfr/prf_view.do?mt20id=PF308902" target="_blank" rel="noopener"><img src="../../경기/2026-12-20_제3회_경기_대학생_뮤지컬_페스티벌,_내_마_PF308902.png" alt="2026-12-20_제3회_경기_대학생_뮤지컬_페스티벌,_내_마_PF308902" loading="lazy"></a><figcaption class="cap">2026-12-20_제3회_경기_대학생_뮤지컬_페스티벌,_내_마_PF308902</figcaption></figure><figure class="card"><a href="https://www.kopis.or.kr/por/db/pblprfr/prf_view.do?mt20id=PF308872" target="_blank" rel="noopener"><img src="../../경기/2026-12-20_유니온필하모닉오케스트라_정기_연주회,_차이콥_PF308872.png" alt="2026-12-20_유니온필하모닉오케스트라_정기_연주회,_차이콥_PF308872" loading="lazy"></a><figcaption class="cap">2026-12-20_유니온필하모닉오케스트라_정기_연주회,_차이콥_PF308872</figcaption></figure><figure class="card"><a href="https://www.kopis.or.kr/por/db/pblprfr/prf_view.do?mt20id=PF308669" target="_blank" rel="noopener"><img src="../../경기/2026-12-20_보더랜드_만주_1919_낭독공연_[고양]_PF308669.png" alt="2026-12-20_보더랜드_만주_1919_낭독공연_[고양]_PF308669" loading="lazy"></a><figcaption class="cap">2026-12-20_보더랜드_만주_1919_낭독공연_[고양]_PF308669</figcaption></figure><figure class="card"><a href="https://www.kopis.or.kr/por/db/pblprfr/prf_view.do?mt20id=PF308150" target="_blank" rel="noopener"><img src="../../경기/2026-12-20_임다운_라이브_팬_콘서트_두_번째,_계속되는_PF308150.png" alt="2026-12-20_임다운_라이브_팬_콘서트_두_번째,_계속되는_PF308150" loading="lazy"></a><figcaption class="cap">2026-12-20_임다운_라이브_팬_콘서트_두_번째,_계속되는_PF308150</figcaption></figure><figure class="card"><a href="https://www.kopis.or.kr/por/db/pblprfr/prf_view.do?mt20id=PF308057" target="_blank" rel="noopener"><img src="../../경기/2026-12-20_ARKE_SERIES_MOMENT,_계절의_PF308057.png" alt="2026-12-20_ARKE_SERIES_MOMENT,_계절의_PF308057" loading="lazy"></a><figcaption class="cap">2026-12-20_ARKE_SERIES_MOMENT,_계절의_PF308057</figcaption></figure><figure class="card"><a href="https://www.kopis.or.kr/por/db/pblprfr/prf_view.do?mt20id=PF307555" target="_blank" rel="noopener"><img src="../../경기/2026-12-20_피노키오_[부천]_PF307555.png" alt="2026-12-20_피노키오_[부천]_PF307555" loading="lazy"></a><figcaption class="cap">2026-12-20_피노키오_[부천]_PF307555</figcaption></figure><figure class="card"><a href="https://www.kopis.or.kr/por/db/pblprfr/prf_view.do?mt20id=PF308873" target="_blank" rel="noopener"><img src="../../경기/2026-12-22_남양주시립합창단,_클래식_세계여행_Merry_PF308873.png" alt="2026-12-22_남양주시립합창단,_클래식_세계여행_Merry_PF308873" loading="lazy"></a><figcaption class="cap">2026-12-22_남양주시립합창단,_클래식_세계여행_Merry_PF308873</figcaption></figure></div>
+  </section>
+  <a class="backlink" href="../index.html">← 이번 호 표지로 돌아가기</a>
+</div>
+<div class="about"><div class="wrap"><p><b>아티켓_ ART + Ticket을 결합한 단어.</b></p><p>감동에 재미를 결합시켜 드리겠습니다.</p>
+<p>전체 일정·예매 정보는 <a href="https://www.articket.kr">www.articket.kr</a></p></div></div>
+<footer><div class="wrap">© ARTICKET · 12.15~12.21</div></footer>
+</body></html>
