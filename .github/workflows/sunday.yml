@@ -41,6 +41,7 @@ jobs:
           KOPIS_SERVICE_KEY: ${{ secrets.KOPIS_SERVICE_KEY }}
           DATA_API_KEY: ${{ secrets.DATA_API_KEY }}
           BLOG_PREV_DIR: gh_prev/output/blog
+          SITE_URL: https://www.articket.kr
         run: python main.py fetch && python main.py cards && python main.py blog
 
       # 결과를 "첨부파일"로 보관 — 저장소 올리기(push)가 아예 없어서 충돌 불가능
@@ -65,6 +66,8 @@ jobs:
           cp -r output pages_deploy/output
           rm -rf pages_deploy/output/posters
 
+      # cname 을 반드시 지정해야 한다: force_orphan 은 gh-pages 브랜치를 매번 새로 만들어
+      # CNAME 파일을 지워버리므로, 지정하지 않으면 커스텀 도메인 설정이 풀린다.
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
         with:
@@ -72,3 +75,4 @@ jobs:
           publish_branch: gh-pages
           publish_dir: pages_deploy
           force_orphan: true
+          cname: www.articket.kr
