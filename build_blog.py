@@ -43,6 +43,7 @@ def _css():
     .masthead { border-bottom:3px double #0a3d78; }
     .masthead .wrap { display:flex; align-items:center; gap:14px; padding:18px 24px; }
     .masthead img { height:54px; }
+    .masthead a.logo { display:inline-flex; line-height:0; }
     .wordmark { font-size:26px; font-weight:800; color:#0a3d78; letter-spacing:1px; }
     .wordmark small { color:#c79100; font-size:15px; font-weight:700; margin-left:6px; }
     .issue-date { margin-left:auto; font-size:13px; color:#667; }
@@ -94,8 +95,13 @@ def _css():
     """
 
 
+INDEX_URL = "https://www.articket.kr/output/blog/index.html"
+
+
 def _masthead(week_label, prefix=""):
-    logo = f'<img src="{prefix}icons/icon_1.png" alt="ARTICKET">' if (BLOG_DIR / "icons" / "icon_1.png").exists() else ""
+    # 로고를 누르면 항상 매거진 표지로 이동
+    logo = (f'<a class="logo" href="{INDEX_URL}"><img src="{prefix}icons/icon_1.png" alt="ARTICKET"></a>'
+            if (BLOG_DIR / "icons" / "icon_1.png").exists() else "")
     nav = "".join(f'<a href="#{anchor}"><img src="{prefix}icons/{icon}" alt="">{label}</a>'
                   for label, icon, anchor in
                   [("이번 호", NAV_ICONS["이번 호"], "thisweek"),
@@ -164,7 +170,7 @@ def _index(posts, week_label, by_region, cards_by_region):
     sections = []
     for region in ordered:
         plist = by_region.get(region, [])
-        cards = cards_by_region.get(region, [])[:2]
+        cards = cards_by_region.get(region, [])[:1]   # 표지는 지역당 대표 포스터 1개만
         thumb_cells = []
         fname = f"{week_label.replace('.','').replace('~','-')}_{region}.html"
         region_href = "blog/" + fname
