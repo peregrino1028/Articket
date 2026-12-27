@@ -65,6 +65,20 @@ jobs:
           cp -r output pages_deploy/output
           rm -rf pages_deploy/output/posters
 
+      # 루트 주소(https://www.articket.kr/)로 들어오면 매거진 표지로 자동 이동
+      - name: Root redirect to magazine
+        run: |
+          cat > pages_deploy/index.html <<'EOF'
+          <!doctype html>
+          <html lang="ko"><head><meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <meta http-equiv="refresh" content="0; url=/output/blog/index.html">
+          <link rel="canonical" href="https://www.articket.kr/output/blog/index.html">
+          <title>아티켓 매거진</title>
+          <script>location.replace("/output/blog/index.html");</script>
+          </head><body><a href="/output/blog/index.html">아티켓 매거진으로 이동</a></body></html>
+          EOF
+
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
         with:
