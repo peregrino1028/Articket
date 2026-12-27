@@ -94,9 +94,9 @@ def _css():
     """
 
 
-def _masthead(week_label):
-    logo = '<img src="icons/icon_1.png" alt="ARTICKET">' if (BLOG_DIR / "icons" / "icon_1.png").exists() else ""
-    nav = "".join(f'<a href="#{anchor}"><img src="icons/{icon}" alt="">{label}</a>'
+def _masthead(week_label, prefix=""):
+    logo = f'<img src="{prefix}icons/icon_1.png" alt="ARTICKET">' if (BLOG_DIR / "icons" / "icon_1.png").exists() else ""
+    nav = "".join(f'<a href="#{anchor}"><img src="{prefix}icons/{icon}" alt="">{label}</a>'
                   for label, icon, anchor in
                   [("이번 호", NAV_ICONS["이번 호"], "thisweek"),
                    ("지난 호", NAV_ICONS["지난 호"], "archive"),
@@ -136,7 +136,7 @@ def _post_page(region, week_label, plist, cards, out_path):
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{_e(week_label)} {_e(region)} 공연 소식 — 아티켓</title><style>{_css()}</style></head>
-<body>{_masthead(week_label)}
+<body>{_masthead(week_label, "../")}
 <div class="wrap">
   <div class="hero">
     <div class="kicker">WEEKLY ISSUE · {_e(week_label)}</div>
@@ -144,7 +144,7 @@ def _post_page(region, week_label, plist, cards, out_path):
     <div class="lede">{INTRO1}<br/>{INTRO2}</div>
   </div>
   <section class="region">
-    <div class="region-head"><img src="icons/{icon}" alt="">
+    <div class="region-head"><img src="../icons/{icon}" alt="">
       <h2>{_e(region)}</h2><span class="badge">{len(plist)}편</span>
       <span class="more"><a href="../index.html">← 표지로</a></span></div>
     <div class="grid">{cells}</div>
@@ -166,24 +166,29 @@ def _index(posts, week_label, by_region, cards_by_region):
         plist = by_region.get(region, [])
         cards = cards_by_region.get(region, [])[:2]
         thumb_cells = []
+        fname = f"{week_label.replace('.','').replace('~','-')}_{region}.html"
+        region_href = "blog/" + fname
+        has = len(plist) > 0
         for c in cards:
             p = Path(c)
             try:
                 rel = p.relative_to(OUTPUT_DIR)
             except ValueError:
                 continue
-            id_code = p.stem.rsplit("_", 1)[-1]
-            link = LINK_OVERRIDES.get(id_code) or (
-                f"https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?mt20Id={id_code}"
-                if id_code else None)
             img = f'<img src="../{rel.as_posix()}" alt="{_e(p.stem)}" loading="lazy">'
-            wrap = (f'<a href="{_e(link)}" target="_blank" rel="noopener">{img}</a>'
-                    if link else img)
+            if has:
+                # 표지의 포스터는 공연 상세(KOPIS) 대신 해당 지역 주간호 페이지로 이동
+                wrap = f'<a href="{_e(region_href)}">{img}</a>'
+            else:
+                id_code = p.stem.rsplit("_", 1)[-1]
+                link = LINK_OVERRIDES.get(id_code) or (
+                    f"https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?mt20Id={id_code}"
+                    if id_code else None)
+                wrap = (f'<a href="{_e(link)}" target="_blank" rel="noopener">{img}</a>'
+                        if link else img)
             thumb_cells.append(f'<figure class="card">{wrap}'
                                f'<figcaption class="cap">{_e(p.stem[:22])}</figcaption></figure>')
-        fname = f"{week_label.replace('.','').replace('~','-')}_{region}.html"
         icon = REGION_ICON.get(region, "icon_8.png")
-        has = len(plist) > 0
         more = (f'<span class="more"><a href="blog/{_e(fname)}">전체 보기 →</a></span>'
                 if has else '')
         cells = ''.join(thumb_cells) or '<div class="empty">이번 주 등록 공연이 없어요</div>'
