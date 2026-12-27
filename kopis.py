@@ -78,7 +78,7 @@ def fetch_region(region_name, window_days=42):
                 "cast_":      detail.get("prfcast", ""),
                 "state":      (it.findtext("prfstate") or "").strip(),
                 "source":     "kopis",
-                "detail_url": f"https://www.kopis.or.kr/por/db/pblprfr/prf_view.do?mt20id={mt20id}",
+                "detail_url": f"https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?mt20Id={mt20id}",
             })
         total = int(root.findtext(".//totalcount") or 0)
         if page * 100 >= total:

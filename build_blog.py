@@ -122,7 +122,7 @@ def _post_page(region, week_label, plist, cards, out_path):
     for (src_, cap), p in zip(rel_cards, cards):
         id_code = Path(src_).stem.rsplit("_", 1)[-1]
         link = LINK_OVERRIDES.get(id_code) or (
-            f"https://www.kopis.or.kr/por/db/pblprfr/prf_view.do?mt20id={id_code}"
+            f"https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?mt20Id={id_code}"
             if id_code else None)
         img = f'<img src="{_e(src_)}" alt="{_e(cap)}" loading="lazy">'
         wrap = (f'<a href="{_e(link)}" target="_blank" rel="noopener">{img}</a>'
@@ -174,7 +174,7 @@ def _index(posts, week_label, by_region, cards_by_region):
                 continue
             id_code = p.stem.rsplit("_", 1)[-1]
             link = LINK_OVERRIDES.get(id_code) or (
-                f"https://www.kopis.or.kr/por/db/pblprfr/prf_view.do?mt20id={id_code}"
+                f"https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?mt20Id={id_code}"
                 if id_code else None)
             img = f'<img src="../{rel.as_posix()}" alt="{_e(p.stem)}" loading="lazy">'
             wrap = (f'<a href="{_e(link)}" target="_blank" rel="noopener">{img}</a>'
