@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+<title>아티켓 매거진 - 이번주 공연·전시 안내</title>
+<link>https://www.articket.kr/output/blog/index.html</link>
+<description>연극·뮤지컬·콘서트·전시, 지역별 이번주 공연을 소개합니다.</description>
+<language>ko</language>
+<lastBuildDate>2026-12-30</lastBuildDate>
+<!-- 지역 페이지가 살아난 뒤, 매주 아래 <item>을 새 글마다 복사해서 위에 추가하세요 -->
+<item><title>[예시] 이번주 공연 — 서울 (12.29~01.04)</title>
+<link>https://www.articket.kr/output/blog/1229-0104_서울.html</link>
+<guid>https://www.articket.kr/output/blog/1229-0104_서울.html</guid>
+<pubDate>2026-12-30</pubDate></item>
+</channel></rss>
