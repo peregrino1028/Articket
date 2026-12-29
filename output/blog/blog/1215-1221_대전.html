@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12.15~12.21 대전 공연 소식 — 아티켓</title><style>
+    * { box-sizing: border-box; }
+    body { margin:0; background:#fff; color:#182234;
+      font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif; line-height:1.75; }
+    a { color:#0a3d78; text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .wrap { max-width:980px; margin:0 auto; padding:0 24px; }
+    .masthead { border-bottom:3px double #0a3d78; }
+    .masthead .wrap { display:flex; align-items:center; gap:14px; padding:18px 24px; }
+    .masthead img { height:54px; }
+    .wordmark { font-size:26px; font-weight:800; color:#0a3d78; letter-spacing:1px; }
+    .wordmark small { color:#c79100; font-size:15px; font-weight:700; margin-left:6px; }
+    .issue-date { margin-left:auto; font-size:13px; color:#667; }
+    nav { background:#0a3d78; }
+    nav .wrap { display:flex; gap:28px; padding:11px 24px; }
+    nav a { color:#fff; font-weight:700; font-size:14px; display:flex; align-items:center; gap:7px; }
+    nav img { height:20px; filter:brightness(0) invert(1); }
+    .hero { padding:34px 0 8px; }
+    .kicker { color:#0a3d78; font-weight:800; letter-spacing:2px; font-size:13px; }
+    .kicker::before { content:''; display:inline-block; width:34px; height:5px; background:#ffc107;
+      margin-right:10px; vertical-align:middle; }
+    h1.headline { font-size:34px; line-height:1.35; margin:10px 0 6px; color:#182234; }
+    .lede { border-left:5px solid #ffc107; padding-left:14px; color:#3a4658; font-size:15.5px; }
+    .cover { width:100%; border:1px solid #e3e8ef; margin:18px 0 4px; }
+    section.region { margin:40px 0 8px; }
+    .region-head { display:flex; align-items:baseline; gap:12px; border-bottom:2px solid #182234; padding-bottom:8px; }
+    .region-head img { height:30px; align-self:center; }
+    .region-head h2 { font-size:24px; margin:0; color:#0a3d78; }
+    .badge { background:#ffc107; color:#182234; font-weight:800; font-size:13px; padding:3px 10px; border-radius:14px; }
+    .more { margin-left:auto; font-size:14px; }
+    .regions-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin:14px 0 4px; }
+    .region-block { border:1px solid #e3e8ef; border-top:3px solid #ffc107; padding:12px 14px; background:#fff; margin:0; }
+    .region-block .region-head { border-bottom:1px solid #dfe6ef; padding-bottom:6px; margin-bottom:10px; gap:8px; }
+    .region-block .region-head h2 { font-size:17px; }
+    .region-block .region-head img { height:22px; }
+    .region-block .badge { font-size:11px; padding:2px 8px; }
+    .region-block .grid { display:grid; grid-template-columns:1fr; gap:10px; margin-top:0; }
+    .region-block .card .cap { font-size:11.5px; padding:5px 8px; }
+    .region-block .empty { color:#8a95a5; font-size:12.5px; padding:8px 2px; }
+    .region-block .more { font-size:12px; }
+    @media (max-width:900px) { .regions-grid { grid-template-columns:repeat(2,1fr); } }
+    @media (max-width:640px) { .regions-grid { grid-template-columns:1fr; } }
+    .grid { display:grid; grid-template-columns:repeat(5,1fr); gap:8px 8px; margin-top:12px; }
+    .grid .card .cap { font-size:10.5px; padding:5px 6px; }
+    .card { border:1px solid #e3e8ef; background:#fff; }
+    .card img { width:100%; display:block; }
+    .card .cap { padding:8px 10px; font-size:13px; font-weight:700; }
+    a.cardlink, figure.card a { display:block; }
+    figure.card a:hover img { opacity:.85; }
+    figure.card { margin:0; }
+    ul.back { list-style:none; padding:0; margin:12px 0; }
+    ul.back li { border-bottom:1px dotted #c9d2de; padding:9px 2px; display:flex; gap:10px; align-items:baseline; }
+    ul.back .w { color:#0a3d78; font-weight:800; min-width:118px; }
+    .about { background:#f4f7fb; border-top:4px solid #ffc107; margin-top:46px; padding:26px 0; }
+    .about p { margin:4px 0; font-size:15.5px; }
+    footer { padding:18px 0 34px; color:#7a8698; font-size:13px; }
+    .backlink { display:inline-block; margin:16px 0; font-weight:700; }
+    @media (max-width:640px) { .grid { grid-template-columns:repeat(2,1fr); } h1.headline { font-size:25px; } }
+    </style></head>
+<body>
+    <div class="masthead"><div class="wrap"><img src="icons/icon_1.png" alt="ARTICKET">
+      <div class="wordmark">ARTICKET<small>MAGAZINE</small></div>
+      <div class="issue-date">12.15~12.21 호</div></div></div>
+    <nav><div class="wrap"><a href="#thisweek"><img src="icons/icon_8.png" alt="">이번 호</a><a href="#archive"><img src="icons/icon_11.png" alt="">지난 호</a><a href="#about"><img src="icons/icon_7.png" alt="">소개</a></div></nav>
+<div class="wrap">
+  <div class="hero">
+    <div class="kicker">WEEKLY ISSUE · 12.15~12.21</div>
+    <h1 class="headline">대전 공연 소식</h1>
+    <div class="lede">아티켓_ ART + Ticket을 결합한 단어.<br/>감동에 재미를 결합시켜 드리겠습니다.</div>
+  </div>
+  <section class="region">
+    <div class="region-head"><img src="icons/icon_8.png" alt="">
+      <h2>대전</h2><span class="badge">32편</span>
+      <span class="more"><a href="../index.html">← 표지로</a></span></div>
+    <div class="grid"><figure class="card"><a href="https://www.kopis.or.kr/por/db/pblprfr/prf_view.do?mt20id=PF287889" target="_blank" rel="noopener"><img src="../../대전/2026-04-19_세심굿_응공이_이야기_[대전]_PF287889.png" alt="2026-04-19_세심굿_응공이_이야기_[대전]_PF287889" loading="lazy"></a><figcaption class="cap">2026-04-19_세심굿_응공이_이야기_[대전]_PF287889</figcaption></figure><figure class="card"><a href="https://www.kopis.or.kr/por/db/pblprfr/prf_view.do?mt20id=PF304050" target="_blank" rel="noopener"><img src="../../대전/2026-10-22_카지노_게임의_법칙_[대전]_PF304050.png" alt="2026-10-22_카지노_게임의_법칙_[대전]_PF304050" loading="lazy"></a><figcaption class="cap">2026-10-22_카지노_게임의_법칙_[대전]_PF304050</figcaption></figure><figure class="card"><a href="https://www.kopis.or.kr/por/db/pblprfr/prf_view.do?mt20id=PF301593" target="_blank" rel="noopener"><img src="../../대전/2026-10-29_히든퍼즐_[대전]_PF301593.png" alt="2026-10-29_히든퍼즐_[대전]_PF301593" loading="lazy"></a><figcaption class="cap">2026-10-29_히든퍼즐_[대전]_PF301593</figcaption></figure><figure class="card"><a href="https://www.kopis.or.kr/por/db/pblprfr/prf_view.do?mt20id=PF301866" target="_blank" rel="noopener"><img src="../../대전/2026-11-05_달빛_옥상_리와인드_[대전]_PF301866.png" alt="2026-11-05_달빛_옥상_리와인드_[대전]_PF301866" loading="lazy"></a><figcaption class="cap">2026-11-05_달빛_옥상_리와인드_[대전]_PF301866</figcaption></figure><figure class="card"><a href="https://www.kopis.or.kr/por/db/pblprfr/prf_view.do?mt20id=PF303241" target="_blank" rel="noopener"><img src="../../대전/2026-11-20_핫플러팅_[대전]_PF303241.png" alt="2026-11-20_핫플러팅_[대전]_PF303241" loading="lazy"></a><figcaption class="cap">2026-11-20_핫플러팅_[대전]_PF303241</figcaption></figure><figure class="card"><a href="https://www.kopis.or.kr/por/db/pblprfr/prf_view.do?mt20id=PF305033" target="_blank" rel="noopener"><img src="../../대전/2026-12-05_딜리버리_[대전]_PF305033.png" alt="2026-12-05_딜리버리_[대전]_PF305033" loading="lazy"></a><figcaption class="cap">2026-12-05_딜리버리_[대전]_PF305033</figcaption></figure><figure class="card"><a href="https://www.kopis.or.kr/por/db/pblprfr/prf_view.do?mt20id=PF303634" target="_blank" rel="noopener"><img src="../../대전/2026-12-05_달콤쌉싸레_[대전]_PF303634.png" alt="2026-12-05_달콤쌉싸레_[대전]_PF303634" loading="lazy"></a><figcaption class="cap">2026-12-05_달콤쌉싸레_[대전]_PF303634</figcaption></figure><figure class="card"><a href="https://www.kopis.or.kr/por/db/pblprfr/prf_view.do?mt20id=PF305091" target="_blank" rel="noopener"><img src="../../대전/2026-12-10_T와_F의_로맨스_[대전]_PF305091.png" alt="2026-12-10_T와_F의_로맨스_[대전]_PF305091" loading="lazy"></a><figcaption class="cap">2026-12-10_T와_F의_로맨스_[대전]_PF305091</figcaption></figure><figure class="card"><a href="https://www.kopis.or.kr/por/db/pblprfr/prf_view.do?mt20id=PF304716" target="_blank" rel="noopener"><img src="../../대전/2026-12-16_대전예술의전당_송년음악회_Romantic_W_PF304716.png" alt="2026-12-16_대전예술의전당_송년음악회_Romantic_W_PF304716" loading="lazy"></a><figcaption class="cap">2026-12-16_대전예술의전당_송년음악회_Romantic_W_PF304716</figcaption></figure><figure class="card"><a href="https://www.kopis.or.kr/por/db/pblprfr/prf_view.do?mt20id=PF303939" target="_blank" rel="noopener"><img src="../../대전/2026-12-16_대전시립무용단의_춤으로_그리는_동화_꿈꾸는_PF303939.png" alt="2026-12-16_대전시립무용단의_춤으로_그리는_동화_꿈꾸는_PF303939" loading="lazy"></a><figcaption class="cap">2026-12-16_대전시립무용단의_춤으로_그리는_동화_꿈꾸는_PF303939</figcaption></figure><figure class="card"><a href="https://www.kopis.or.kr/por/db/pblprfr/prf_view.do?mt20id=PF308323" target="_blank" rel="noopener"><img src="../../대전/2026-12-17_손바닥_소극장_오페라_시리즈_2,_미스_하비_PF308323.png" alt="2026-12-17_손바닥_소극장_오페라_시리즈_2,_미스_하비_PF308323" loading="lazy"></a><figcaption class="cap">2026-12-17_손바닥_소극장_오페라_시리즈_2,_미스_하비_PF308323</figcaption></figure><figure class="card"><a href="https://www.kopis.or.kr/por/db/pblprfr/prf_view.do?mt20id=PF305971" target="_blank" rel="noopener"><img src="../../대전/2026-12-18_제201회_대전시립연정국악단_정기공연_송년음_PF305971.png" alt="2026-12-18_제201회_대전시립연정국악단_정기공연_송년음_PF305971" loading="lazy"></a><figcaption class="cap">2026-12-18_제201회_대전시립연정국악단_정기공연_송년음_PF305971</figcaption></figure><figure class="card"><a href="https://www.kopis.or.kr/por/db/pblprfr/prf_view.do?mt20id=PF308646" target="_blank" rel="noopener"><img src="../../대전/2026-12-19_리얼스트릿_쇼케이스_vol.17_[대전]_PF308646.png" alt="2026-12-19_리얼스트릿_쇼케이스_vol.17_[대전]_PF308646" loading="lazy"></a><figcaption class="cap">2026-12-19_리얼스트릿_쇼케이스_vol.17_[대전]_PF308646</figcaption></figure><figure class="card"><a href="https://www.kopis.or.kr/por/db/pblprfr/prf_view.do?mt20id=PF308623" target="_blank" rel="noopener"><img src="../../대전/2026-12-19_하은비_피리독주회Ⅲ_피리와생황_전통의_선율을_PF308623.png" alt="2026-12-19_하은비_피리독주회Ⅲ_피리와생황_전통의_선율을_PF308623" loading="lazy"></a><figcaption class="cap">2026-12-19_하은비_피리독주회Ⅲ_피리와생황_전통의_선율을_PF308623</figcaption></figure><figure class="card"><a href="https://www.kopis.or.kr/por/db/pblprfr/prf_view.do?mt20id=PF307112" target="_blank" rel="noopener"><img src="../../대전/2026-12-19_힐링보이스_전국투어_콘서트_[대전]_PF307112.png" alt="2026-12-19_힐링보이스_전국투어_콘서트_[대전]_PF307112" loading="lazy"></a><figcaption class="cap">2026-12-19_힐링보이스_전국투어_콘서트_[대전]_PF307112</figcaption></figure><figure class="card"><a href="https://www.kopis.or.kr/por/db/pblprfr/prf_view.do?mt20id=PF306425" target="_blank" rel="noopener"><img src="../../대전/2026-12-19_제4회_대전플루트콰이어_정기연주회_[대전]_PF306425.png" alt="2026-12-19_제4회_대전플루트콰이어_정기연주회_[대전]_PF306425" loading="lazy"></a><figcaption class="cap">2026-12-19_제4회_대전플루트콰이어_정기연주회_[대전]_PF306425</figcaption></figure><figure class="card"><a href="https://www.kopis.or.kr/por/db/pblprfr/prf_view.do?mt20id=PF305086" target="_blank" rel="noopener"><img src="../../대전/2026-12-19_제88회_대전시립청소년합창단_정기연주회_Pl_PF305086.png" alt="2026-12-19_제88회_대전시립청소년합창단_정기연주회_Pl_PF305086" loading="lazy"></a><figcaption class="cap">2026-12-19_제88회_대전시립청소년합창단_정기연주회_Pl_PF305086</figcaption></figure><figure class="card"><a href="https://www.kopis.or.kr/por/db/pblprfr/prf_view.do?mt20id=PF304495" target="_blank" rel="noopener"><img src="../../대전/2026-12-19_AILEE_BAND_CONCERT_I_AM_PF304495.png" alt="2026-12-19_AILEE_BAND_CONCERT_I_AM_PF304495" loading="lazy"></a><figcaption class="cap">2026-12-19_AILEE_BAND_CONCERT_I_AM_PF304495</figcaption></figure><figure class="card"><a href="https://www.kopis.or.kr/por/db/pblprfr/prf_view.do?mt20id=PF303808" target="_blank" rel="noopener"><img src="../../대전/2026-12-19_라이어_[대전]_PF303808.png" alt="2026-12-19_라이어_[대전]_PF303808" loading="lazy"></a><figcaption class="cap">2026-12-19_라이어_[대전]_PF303808</figcaption></figure><figure class="card"><a href="https://www.kopis.or.kr/por/db/pblprfr/prf_view.do?mt20id=PF302525" target="_blank" rel="noopener"><img src="../../대전/2026-12-19_에그박사와_아마존_대탐험_[대전]_PF302525.png" alt="2026-12-19_에그박사와_아마존_대탐험_[대전]_PF302525" loading="lazy"></a><figcaption class="cap">2026-12-19_에그박사와_아마존_대탐험_[대전]_PF302525</figcaption></figure><figure class="card"><a href="https://www.kopis.or.kr/por/db/pblprfr/prf_view.do?mt20id=PF302186" target="_blank" rel="noopener"><img src="../../대전/2026-12-19_다이나믹_듀오_단독_콘서트_가끔씩_오래_보자_PF302186.png" alt="2026-12-19_다이나믹_듀오_단독_콘서트_가끔씩_오래_보자_PF302186" loading="lazy"></a><figcaption class="cap">2026-12-19_다이나믹_듀오_단독_콘서트_가끔씩_오래_보자_PF302186</figcaption></figure><figure class="card"><a href="https://www.kopis.or.kr/por/db/pblprfr/prf_view.do?mt20id=PF302030" target="_blank" rel="noopener"><img src="../../대전/2026-12-19_버블S의_스노우버블쇼_[대전]_PF302030.png" alt="2026-12-19_버블S의_스노우버블쇼_[대전]_PF302030" loading="lazy"></a><figcaption class="cap">2026-12-19_버블S의_스노우버블쇼_[대전]_PF302030</figcaption></figure><figure class="card"><a href="https://www.kopis.or.kr/por/db/pblprfr/prf_view.do?mt20id=PF300841" target="_blank" rel="noopener"><img src="../../대전/2026-12-19_로보카폴리_브룸스타운의_에너지를_지켜라!_[_PF300841.png" alt="2026-12-19_로보카폴리_브룸스타운의_에너지를_지켜라!_[_PF300841" loading="lazy"></a><figcaption class="cap">2026-12-19_로보카폴리_브룸스타운의_에너지를_지켜라!_[_PF300841</figcaption></figure><figure class="card"><a href="https://www.kopis.or.kr/por/db/pblprfr/prf_view.do?mt20id=PF308069" target="_blank" rel="noopener"><img src="../../대전/2026-12-20_오푸스_심포니_오케스트라_정기연주회_[대전]_PF308069.png" alt="2026-12-20_오푸스_심포니_오케스트라_정기연주회_[대전]_PF308069" loading="lazy"></a><figcaption class="cap">2026-12-20_오푸스_심포니_오케스트라_정기연주회_[대전]_PF308069</figcaption></figure><figure class="card"><a href="https://www.kopis.or.kr/por/db/pblprfr/prf_view.do?mt20id=PF307373" target="_blank" rel="noopener"><img src="../../대전/2026-12-20_재즈기타리스트_이한호_콘서트_자연으로부터,_PF307373.png" alt="2026-12-20_재즈기타리스트_이한호_콘서트_자연으로부터,_PF307373" loading="lazy"></a><figcaption class="cap">2026-12-20_재즈기타리스트_이한호_콘서트_자연으로부터,_PF307373</figcaption></figure><figure class="card"><a href="https://www.kopis.or.kr/por/db/pblprfr/prf_view.do?mt20id=PF306933" target="_blank" rel="noopener"><img src="../../대전/2026-12-20_고애니_철가야금_독주회_철향_[대전]_PF306933.png" alt="2026-12-20_고애니_철가야금_독주회_철향_[대전]_PF306933" loading="lazy"></a><figcaption class="cap">2026-12-20_고애니_철가야금_독주회_철향_[대전]_PF306933</figcaption></figure><figure class="card"><a href="https://www.kopis.or.kr/por/db/pblprfr/prf_view.do?mt20id=PF297883" target="_blank" rel="noopener"><img src="../../대전/2026-12-20_크리스마스_영화음악_&amp;_캐롤_콘서트_[대전]_PF297883.png" alt="2026-12-20_크리스마스_영화음악_&amp;_캐롤_콘서트_[대전]_PF297883" loading="lazy"></a><figcaption class="cap">2026-12-20_크리스마스_영화음악_&amp;_캐롤_콘서트_[대전]_PF297883</figcaption></figure><figure class="card"><a href="https://www.kopis.or.kr/por/db/pblprfr/prf_view.do?mt20id=PF294284" target="_blank" rel="noopener"><img src="../../대전/2026-12-20_크리스마스_영화음악_&amp;_캐롤_FESTA_[대_PF294284.png" alt="2026-12-20_크리스마스_영화음악_&amp;_캐롤_FESTA_[대_PF294284" loading="lazy"></a><figcaption class="cap">2026-12-20_크리스마스_영화음악_&amp;_캐롤_FESTA_[대_PF294284</figcaption></figure><figure class="card"><a href="https://www.kopis.or.kr/por/db/pblprfr/prf_view.do?mt20id=PF306421" target="_blank" rel="noopener"><img src="../../대전/2026-12-22_클래즈5_크리스마스_콘서트_[대전]_PF306421.png" alt="2026-12-22_클래즈5_크리스마스_콘서트_[대전]_PF306421" loading="lazy"></a><figcaption class="cap">2026-12-22_클래즈5_크리스마스_콘서트_[대전]_PF306421</figcaption></figure><figure class="card"><a href="https://www.kopis.or.kr/por/db/pblprfr/prf_view.do?mt20id=PF305785" target="_blank" rel="noopener"><img src="../../대전/2026-12-22_피아니스트_윤초원_Collaborative_PF305785.png" alt="2026-12-22_피아니스트_윤초원_Collaborative_PF305785" loading="lazy"></a><figcaption class="cap">2026-12-22_피아니스트_윤초원_Collaborative_PF305785</figcaption></figure><figure class="card"><a href="https://www.kopis.or.kr/por/db/pblprfr/prf_view.do?mt20id=PF301134" target="_blank" rel="noopener"><img src="../../대전/2026-12-22_실험실_콘서트_[대전]_PF301134.png" alt="2026-12-22_실험실_콘서트_[대전]_PF301134" loading="lazy"></a><figcaption class="cap">2026-12-22_실험실_콘서트_[대전]_PF301134</figcaption></figure><figure class="card"><a href="https://www.kopis.or.kr/por/db/pblprfr/prf_view.do?mt20id=PF284818" target="_blank" rel="noopener"><img src="../../대전/2026-12-22_대전시립교향악단_마스터즈_시리즈_10,_송년_PF284818.png" alt="2026-12-22_대전시립교향악단_마스터즈_시리즈_10,_송년_PF284818" loading="lazy"></a><figcaption class="cap">2026-12-22_대전시립교향악단_마스터즈_시리즈_10,_송년_PF284818</figcaption></figure></div>
+  </section>
+  <a class="backlink" href="../index.html">← 이번 호 표지로 돌아가기</a>
+</div>
+<div class="about"><div class="wrap"><p><b>아티켓_ ART + Ticket을 결합한 단어.</b></p><p>감동에 재미를 결합시켜 드리겠습니다.</p>
+<p>전체 일정·예매 정보는 <a href="https://www.articket.kr">www.articket.kr</a></p></div></div>
+<footer><div class="wrap">© ARTICKET · 12.15~12.21</div></footer>
+</body></html>
