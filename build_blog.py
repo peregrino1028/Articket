@@ -27,6 +27,26 @@ REGION_ICON = {"부산": "icon_8.png", "울산": "icon_3.png", "경남": "icon_9
 INTRO1 = "아티켓_ ART + Ticket을 결합한 단어."
 INTRO2 = "감동에 재미를 결합시켜 드리겠습니다."
 
+# 사업자 정보 — 표지·주간호 푸터에 공통 표시
+BIZ = {
+    "name": "토브컨설팅",
+    "ceo": "서진희",
+    "reg_no": "591-01-03534",
+    "addr": "부산광역시 기장군 기장읍 대청로 49, 802호(대정르네상스빌)",
+    "privacy": "박 하나냐 팀장",
+    "tel": "010-3023-1028",
+    "email": "peregrino1028@gmail.com",
+}
+
+
+def _biz_footer():
+    return ('<div class="biz">'
+            f'<span class="row"><b>{_e(BIZ["name"])}</b> · 대표 {_e(BIZ["ceo"])} · 사업자등록번호 {_e(BIZ["reg_no"])}</span>'
+            f'<span class="row">{_e(BIZ["addr"])}</span>'
+            f'<span class="row">개인정보보호 책임자: {_e(BIZ["privacy"])} · 광고·마케팅 문의: {_e(BIZ["tel"])} · '
+            f'<a href="mailto:{_e(BIZ["email"])}">{_e(BIZ["email"])}</a></span>'
+            '</div>')
+
 
 def _e(s):
     return html.escape(str(s or ""))
@@ -90,6 +110,9 @@ def _css():
     .about { background:#f4f7fb; border-top:4px solid #ffc107; margin-top:46px; padding:26px 0; }
     .about p { margin:4px 0; font-size:15.5px; }
     footer { padding:18px 0 34px; color:#7a8698; font-size:13px; }
+    footer .biz { margin-top:10px; padding-top:12px; border-top:1px solid #e3e8ef; font-size:12px; line-height:1.75; color:#7a8698; }
+    footer .biz .row { display:block; }
+    footer .biz b { color:#4a5868; }
     .backlink { display:inline-block; margin:16px 0; font-weight:700; }
     @media (max-width:640px) { .grid { grid-template-columns:repeat(2,1fr); } h1.headline { font-size:25px; } }
     """
@@ -159,7 +182,7 @@ def _post_page(region, week_label, plist, cards, out_path):
 </div>
 <div class="about"><div class="wrap"><p><b>{INTRO1}</b></p><p>{INTRO2}</p>
 <p>전체 일정·예매 정보는 <a href="https://{BRAND_URL}">{BRAND_URL}</a></p></div></div>
-<footer><div class="wrap">© ARTICKET · {_e(week_label)}</div></footer>
+<footer><div class="wrap">© ARTICKET · {_e(week_label)}{_biz_footer()}</div></footer>
 </body></html>""", encoding="utf-8")
 
 
@@ -229,7 +252,7 @@ def _index(posts, week_label, by_region, cards_by_region):
 </div>
 <div class="about"><div class="wrap" id="about"><p><b>{INTRO1}</b></p><p>{INTRO2}</p>
 <p>전체 일정·예매 정보는 <a href="https://{BRAND_URL}">{BRAND_URL}</a></p></div></div>
-<footer><div class="wrap">© ARTICKET · 이 매거진은 매주 일요일 자동 발행됩니다.</div></footer>
+<footer><div class="wrap">© ARTICKET · 이 매거진은 매주 일요일 자동 발행됩니다.{_biz_footer()}</div></footer>
 </body></html>""", encoding="utf-8")
 
 
