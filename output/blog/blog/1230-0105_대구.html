@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12.30~01.05 대구 공연 소식 — 아티켓</title><style>
+    * { box-sizing: border-box; }
+    body { margin:0; background:#fff; color:#182234;
+      font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif; line-height:1.75; }
+    a { color:#0a3d78; text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .wrap { max-width:980px; margin:0 auto; padding:0 24px; }
+    .masthead { border-bottom:3px double #0a3d78; }
+    .masthead .wrap { display:flex; align-items:center; gap:14px; padding:18px 24px; }
+    .masthead img { height:54px; }
+    .masthead a.logo { display:inline-flex; line-height:0; }
+    .wordmark { font-size:26px; font-weight:800; color:#0a3d78; letter-spacing:1px; }
+    .wordmark small { color:#c79100; font-size:15px; font-weight:700; margin-left:6px; }
+    .issue-date { margin-left:auto; font-size:13px; color:#667; }
+    nav { background:#0a3d78; }
+    nav .wrap { display:flex; gap:28px; padding:11px 24px; }
+    nav a { color:#fff; font-weight:700; font-size:14px; display:flex; align-items:center; gap:7px; }
+    nav img { height:20px; filter:brightness(0) invert(1); }
+    .hero { padding:34px 0 8px; }
+    .kicker { color:#0a3d78; font-weight:800; letter-spacing:2px; font-size:13px; }
+    .kicker::before { content:''; display:inline-block; width:34px; height:5px; background:#ffc107;
+      margin-right:10px; vertical-align:middle; }
+    h1.headline { font-size:34px; line-height:1.35; margin:10px 0 6px; color:#182234; }
+    .lede { border-left:5px solid #ffc107; padding-left:14px; color:#3a4658; font-size:15.5px; }
+    .cover { width:100%; border:1px solid #e3e8ef; margin:18px 0 4px; }
+    section.region { margin:40px 0 8px; }
+    .region-head { display:flex; align-items:baseline; gap:12px; border-bottom:2px solid #182234; padding-bottom:8px; }
+    .region-head img { height:30px; align-self:center; }
+    .region-head h2 { font-size:24px; margin:0; color:#0a3d78; }
+    .badge { background:#ffc107; color:#182234; font-weight:800; font-size:13px; padding:3px 10px; border-radius:14px; }
+    .more { margin-left:auto; font-size:14px; }
+    .regions-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin:14px 0 4px; }
+    .region-block { border:1px solid #e3e8ef; border-top:3px solid #ffc107; padding:12px 14px; background:#fff; margin:0; }
+    .region-block .region-head { border-bottom:1px solid #dfe6ef; padding-bottom:6px; margin-bottom:10px; gap:8px; }
+    .region-block .region-head h2 { font-size:17px; }
+    .region-block .region-head img { height:22px; }
+    .region-block .badge { font-size:11px; padding:2px 8px; }
+    .region-block .grid { display:grid; grid-template-columns:1fr; gap:10px; margin-top:0; }
+    .region-block .card .cap { font-size:11.5px; padding:5px 8px; }
+    .region-block .empty { color:#8a95a5; font-size:12.5px; padding:8px 2px; }
+    .region-block .more { font-size:12px; }
+    @media (max-width:900px) { .regions-grid { grid-template-columns:repeat(2,1fr); } }
+    @media (max-width:640px) { .regions-grid { grid-template-columns:1fr; } }
+    .grid { display:grid; grid-template-columns:repeat(5,1fr); gap:8px 8px; margin-top:12px; }
+    .grid .card .cap { font-size:10.5px; padding:5px 6px; }
+    .card { border:1px solid #e3e8ef; background:#fff; }
+    .card img { width:100%; display:block; }
+    .card .cap { padding:8px 10px; font-size:13px; font-weight:700; }
+    a.cardlink, figure.card a { display:block; }
+    figure.card a:hover img { opacity:.85; }
+    figure.card { margin:0; }
+    ul.back { list-style:none; padding:0; margin:12px 0; }
+    ul.back li { border-bottom:1px dotted #c9d2de; padding:9px 2px; display:flex; gap:10px; align-items:baseline; }
+    ul.back .w { color:#0a3d78; font-weight:800; min-width:118px; }
+    .about { background:#f4f7fb; border-top:4px solid #ffc107; margin-top:46px; padding:26px 0; }
+    .about p { margin:4px 0; font-size:15.5px; }
+    footer { padding:18px 0 34px; color:#7a8698; font-size:13px; }
+    footer .biz { margin-top:10px; padding-top:12px; border-top:1px solid #e3e8ef; font-size:12px; line-height:1.75; color:#7a8698; }
+    footer .biz .row { display:block; }
+    footer .biz b { color:#4a5868; }
+    .backlink { display:inline-block; margin:16px 0; font-weight:700; }
+    @media (max-width:640px) { .grid { grid-template-columns:repeat(2,1fr); } h1.headline { font-size:25px; } }
+    </style></head>
+<body>
+    <div class="masthead"><div class="wrap"><a class="logo" href="https://www.articket.kr/output/blog/index.html"><img src="../icons/icon_1.png" alt="ARTICKET"></a>
+      <div class="wordmark">ARTICKET<small>MAGAZINE</small></div>
+      <div class="issue-date">12.30~01.05 호</div></div></div>
+    <nav><div class="wrap"><a href="#thisweek"><img src="../icons/icon_8.png" alt="">이번 호</a><a href="#archive"><img src="../icons/icon_11.png" alt="">지난 호</a><a href="#about"><img src="../icons/icon_7.png" alt="">소개</a></div></nav>
+<div class="wrap">
+  <div class="hero">
+    <div class="kicker">WEEKLY ISSUE · 12.30~01.05</div>
+    <h1 class="headline">대구 공연 소식</h1>
+    <div class="lede">아티켓_ ART + Ticket을 결합한 단어.<br/>감동에 재미를 결합시켜 드리겠습니다.</div>
+  </div>
+  <section class="region">
+    <div class="region-head"><img src="../icons/icon_8.png" alt="">
+      <h2>대구</h2><span class="badge">24편</span>
+      <span class="more"><a href="../index.html">← 표지로</a></span></div>
+    <div class="grid"><figure class="card"><a href="https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?mt20Id=PF274555" target="_blank" rel="noopener"><img src="../../대구/2025-09-14_패밀리_재즈_콘서트_재즈로_듣는_지브리_&amp;_PF274555.png" alt="2025-09-14_패밀리_재즈_콘서트_재즈로_듣는_지브리_&amp;_PF274555" loading="lazy"></a><figcaption class="cap">2025-09-14_패밀리_재즈_콘서트_재즈로_듣는_지브리_&amp;_PF274555</figcaption></figure><figure class="card"><a href="https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?mt20Id=PF301964" target="_blank" rel="noopener"><img src="../../대구/2026-10-30_보잉보잉_[대구]_PF301964.png" alt="2026-10-30_보잉보잉_[대구]_PF301964" loading="lazy"></a><figcaption class="cap">2026-10-30_보잉보잉_[대구]_PF301964</figcaption></figure><figure class="card"><a href="https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?mt20Id=PF302727" target="_blank" rel="noopener"><img src="../../대구/2026-11-06_체인지_로그인_[대구]_PF302727.png" alt="2026-11-06_체인지_로그인_[대구]_PF302727" loading="lazy"></a><figcaption class="cap">2026-11-06_체인지_로그인_[대구]_PF302727</figcaption></figure><figure class="card"><a href="https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?mt20Id=PF302025" target="_blank" rel="noopener"><img src="../../대구/2026-11-19_죽여주는_이야기_[대구]_PF302025.png" alt="2026-11-19_죽여주는_이야기_[대구]_PF302025" loading="lazy"></a><figcaption class="cap">2026-11-19_죽여주는_이야기_[대구]_PF302025</figcaption></figure><figure class="card"><a href="https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?mt20Id=PF303033" target="_blank" rel="noopener"><img src="../../대구/2026-11-20_운빨로맨스_[대구]_PF303033.png" alt="2026-11-20_운빨로맨스_[대구]_PF303033" loading="lazy"></a><figcaption class="cap">2026-11-20_운빨로맨스_[대구]_PF303033</figcaption></figure><figure class="card"><a href="https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?mt20Id=PF301152" target="_blank" rel="noopener"><img src="../../대구/2026-12-18_캣츠_내한공연_[대구]_PF301152.png" alt="2026-12-18_캣츠_내한공연_[대구]_PF301152" loading="lazy"></a><figcaption class="cap">2026-12-18_캣츠_내한공연_[대구]_PF301152</figcaption></figure><figure class="card"><a href="https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?mt20Id=PF299427" target="_blank" rel="noopener"><img src="../../대구/2026-12-23_봉산문화회관_장기공연시리즈_Ⅰ._라이어_3탄_PF299427.png" alt="2026-12-23_봉산문화회관_장기공연시리즈_Ⅰ._라이어_3탄_PF299427" loading="lazy"></a><figcaption class="cap">2026-12-23_봉산문화회관_장기공연시리즈_Ⅰ._라이어_3탄_PF299427</figcaption></figure><figure class="card"><a href="https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?mt20Id=PF308719" target="_blank" rel="noopener"><img src="../../대구/2026-12-29_신데렐라_[대구]_PF308719.png" alt="2026-12-29_신데렐라_[대구]_PF308719" loading="lazy"></a><figcaption class="cap">2026-12-29_신데렐라_[대구]_PF308719</figcaption></figure><figure class="card"><a href="https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?mt20Id=PF308389" target="_blank" rel="noopener"><img src="../../대구/2026-12-29_백설공주_[대구]_PF308389.png" alt="2026-12-29_백설공주_[대구]_PF308389" loading="lazy"></a><figcaption class="cap">2026-12-29_백설공주_[대구]_PF308389</figcaption></figure><figure class="card"><a href="https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?mt20Id=PF309620" target="_blank" rel="noopener"><img src="../../대구/2026-12-30_김민희_플루트_독주회_The_Art_of_F_PF309620.png" alt="2026-12-30_김민희_플루트_독주회_The_Art_of_F_PF309620" loading="lazy"></a><figcaption class="cap">2026-12-30_김민희_플루트_독주회_The_Art_of_F_PF309620</figcaption></figure><figure class="card"><a href="https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?mt20Id=PF308833" target="_blank" rel="noopener"><img src="../../대구/2026-12-30_대구문화예술회관_송년음악회_헬로우,_피아노_PF308833.png" alt="2026-12-30_대구문화예술회관_송년음악회_헬로우,_피아노_PF308833" loading="lazy"></a><figcaption class="cap">2026-12-30_대구문화예술회관_송년음악회_헬로우,_피아노_PF308833</figcaption></figure><figure class="card"><a href="https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?mt20Id=PF308724" target="_blank" rel="noopener"><img src="../../대구/2026-12-30_어바웃매직_연말공연_연말결산!!_매직_대잔치_PF308724.png" alt="2026-12-30_어바웃매직_연말공연_연말결산!!_매직_대잔치_PF308724" loading="lazy"></a><figcaption class="cap">2026-12-30_어바웃매직_연말공연_연말결산!!_매직_대잔치_PF308724</figcaption></figure><figure class="card"><a href="https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?mt20Id=PF308008" target="_blank" rel="noopener"><img src="../../대구/2026-12-30_DSAC_문화나눔_프로젝트,_아모르_콘서트_PF308008.png" alt="2026-12-30_DSAC_문화나눔_프로젝트,_아모르_콘서트_PF308008" loading="lazy"></a><figcaption class="cap">2026-12-30_DSAC_문화나눔_프로젝트,_아모르_콘서트_PF308008</figcaption></figure><figure class="card"><a href="https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?mt20Id=PF293218" target="_blank" rel="noopener"><img src="../../대구/2026-12-30_수성르네상스_프로젝트,_젊은_예술가_리사이틀_PF293218.png" alt="2026-12-30_수성르네상스_프로젝트,_젊은_예술가_리사이틀_PF293218" loading="lazy"></a><figcaption class="cap">2026-12-30_수성르네상스_프로젝트,_젊은_예술가_리사이틀_PF293218</figcaption></figure><figure class="card"><a href="https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?mt20Id=PF308728" target="_blank" rel="noopener"><img src="../../대구/2026-12-31_이현경의_살롱드같음_시즌2,_앙상블_카타르시_PF308728.png" alt="2026-12-31_이현경의_살롱드같음_시즌2,_앙상블_카타르시_PF308728" loading="lazy"></a><figcaption class="cap">2026-12-31_이현경의_살롱드같음_시즌2,_앙상블_카타르시_PF308728</figcaption></figure><figure class="card"><a href="https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?mt20Id=PF307113" target="_blank" rel="noopener"><img src="../../대구/2026-12-31_수성아트피아_시즌시리즈,_수성아트피아_송년음_PF307113.png" alt="2026-12-31_수성아트피아_시즌시리즈,_수성아트피아_송년음_PF307113" loading="lazy"></a><figcaption class="cap">2026-12-31_수성아트피아_시즌시리즈,_수성아트피아_송년음_PF307113</figcaption></figure><figure class="card"><a href="https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?mt20Id=PF302242" target="_blank" rel="noopener"><img src="../../대구/2026-12-31_허각_전국투어_콘서트,_공연각_사이_[대구]_PF302242.png" alt="2026-12-31_허각_전국투어_콘서트,_공연각_사이_[대구]_PF302242" loading="lazy"></a><figcaption class="cap">2026-12-31_허각_전국투어_콘서트,_공연각_사이_[대구]_PF302242</figcaption></figure><figure class="card"><a href="https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?mt20Id=PF307695" target="_blank" rel="noopener"><img src="../../대구/2027-01-02_장범준_겨울_공연_나의_정원_[대구]_PF307695.png" alt="2027-01-02_장범준_겨울_공연_나의_정원_[대구]_PF307695" loading="lazy"></a><figcaption class="cap">2027-01-02_장범준_겨울_공연_나의_정원_[대구]_PF307695</figcaption></figure><figure class="card"><a href="https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?mt20Id=PF307359" target="_blank" rel="noopener"><img src="../../대구/2027-01-02_김경호_전국투어_콘서트_발라드를_위한_時_[_PF307359.png" alt="2027-01-02_김경호_전국투어_콘서트_발라드를_위한_時_[_PF307359" loading="lazy"></a><figcaption class="cap">2027-01-02_김경호_전국투어_콘서트_발라드를_위한_時_[_PF307359</figcaption></figure><figure class="card"><a href="https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?mt20Id=PF304994" target="_blank" rel="noopener"><img src="../../대구/2027-01-02_정글_매직쇼_[대구]_PF304994.png" alt="2027-01-02_정글_매직쇼_[대구]_PF304994" loading="lazy"></a><figcaption class="cap">2027-01-02_정글_매직쇼_[대구]_PF304994</figcaption></figure><figure class="card"><a href="https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?mt20Id=PF309481" target="_blank" rel="noopener"><img src="../../대구/2027-01-03_제58회_대구소년소녀관현악단_정기연주회_[대_PF309481.png" alt="2027-01-03_제58회_대구소년소녀관현악단_정기연주회_[대_PF309481" loading="lazy"></a><figcaption class="cap">2027-01-03_제58회_대구소년소녀관현악단_정기연주회_[대_PF309481</figcaption></figure><figure class="card"><a href="https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?mt20Id=PF308580" target="_blank" rel="noopener"><img src="../../대구/2027-01-03_마술사_제이티의_과학실험실_과학마술쇼_[대구_PF308580.png" alt="2027-01-03_마술사_제이티의_과학실험실_과학마술쇼_[대구_PF308580" loading="lazy"></a><figcaption class="cap">2027-01-03_마술사_제이티의_과학실험실_과학마술쇼_[대구_PF308580</figcaption></figure><figure class="card"><a href="https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?mt20Id=PF306999" target="_blank" rel="noopener"><img src="../../대구/2027-01-03_변진섭_전국투어_콘서트_변천사_시즌_2.7_PF306999.png" alt="2027-01-03_변진섭_전국투어_콘서트_변천사_시즌_2.7_PF306999" loading="lazy"></a><figcaption class="cap">2027-01-03_변진섭_전국투어_콘서트_변천사_시즌_2.7_PF306999</figcaption></figure><figure class="card"><a href="https://kopis.or.kr/por/db/pblprfr/pblprfrView.do?mt20Id=PF306768" target="_blank" rel="noopener"><img src="../../대구/2027-01-03_이상우_전국투어_콘서트_청기백기_[대구]_PF306768.png" alt="2027-01-03_이상우_전국투어_콘서트_청기백기_[대구]_PF306768" loading="lazy"></a><figcaption class="cap">2027-01-03_이상우_전국투어_콘서트_청기백기_[대구]_PF306768</figcaption></figure></div>
+  </section>
+  <a class="backlink" href="../index.html">← 이번 호 표지로 돌아가기</a>
+</div>
+<div class="about"><div class="wrap"><p><b>아티켓_ ART + Ticket을 결합한 단어.</b></p><p>감동에 재미를 결합시켜 드리겠습니다.</p>
+<p>전체 일정·예매 정보는 <a href="https://www.articket.kr">www.articket.kr</a></p></div></div>
+<footer><div class="wrap">© ARTICKET · 12.30~01.05<div class="biz"><span class="row"><b>토브컨설팅</b> · 대표 서진희 · 사업자등록번호 591-01-03534</span><span class="row">부산광역시 기장군 기장읍 대청로 49, 802호(대정르네상스빌)</span><span class="row">개인정보보호 책임자: 박 하나냐 팀장 · 광고·마케팅 문의: 010-3023-1028 · <a href="mailto:peregrino1028@gmail.com">peregrino1028@gmail.com</a></span></div></div></footer>
+</body></html>

@@ -1,25 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel>
 <title>아티켓 매거진 - 이번주 공연·전시 안내</title>
-<link>https://www.articket.kr/</link>
+<link>https://www.articket.kr/output/blog/index.html</link>
 <description>연극·뮤지컬·콘서트·전시, 지역별 이번주 공연을 소개합니다.</description>
 <language>ko</language>
 <lastBuildDate>2026-12-30</lastBuildDate>
-<item><title>이번주 공연 — 서울 (12.30~01.12) | 아티켓 매거진</title><link>https://www.articket.kr/blog/1230-0112_seoul.html</link><guid>https://www.articket.kr/blog/1230-0112_seoul.html</guid><pubDate>2026-12-30</pubDate></item>
-<item><title>이번주 공연 — 경기 (12.30~01.12) | 아티켓 매거진</title><link>https://www.articket.kr/blog/1230-0112_gyeonggi.html</link><guid>https://www.articket.kr/blog/1230-0112_gyeonggi.html</guid><pubDate>2026-12-30</pubDate></item>
-<item><title>이번주 공연 — 인천 (12.30~01.12) | 아티켓 매거진</title><link>https://www.articket.kr/blog/1230-0112_incheon.html</link><guid>https://www.articket.kr/blog/1230-0112_incheon.html</guid><pubDate>2026-12-30</pubDate></item>
-<item><title>이번주 공연 — 부산 (12.30~01.12) | 아티켓 매거진</title><link>https://www.articket.kr/blog/1230-0112_busan.html</link><guid>https://www.articket.kr/blog/1230-0112_busan.html</guid><pubDate>2026-12-30</pubDate></item>
-<item><title>이번주 공연 — 대구 (12.30~01.12) | 아티켓 매거진</title><link>https://www.articket.kr/blog/1230-0112_daegu.html</link><guid>https://www.articket.kr/blog/1230-0112_daegu.html</guid><pubDate>2026-12-30</pubDate></item>
-<item><title>이번주 공연 — 경남 (12.30~01.12) | 아티켓 매거진</title><link>https://www.articket.kr/blog/1230-0112_gyeongnam.html</link><guid>https://www.articket.kr/blog/1230-0112_gyeongnam.html</guid><pubDate>2026-12-30</pubDate></item>
-<item><title>이번주 공연 — 경북 (12.30~01.12) | 아티켓 매거진</title><link>https://www.articket.kr/blog/1230-0112_gyeongbuk.html</link><guid>https://www.articket.kr/blog/1230-0112_gyeongbuk.html</guid><pubDate>2026-12-30</pubDate></item>
-<item><title>이번주 공연 — 울산 (12.30~01.12) | 아티켓 매거진</title><link>https://www.articket.kr/blog/1230-0112_ulsan.html</link><guid>https://www.articket.kr/blog/1230-0112_ulsan.html</guid><pubDate>2026-12-30</pubDate></item>
-<item><title>이번주 공연 — 대전 (12.30~01.12) | 아티켓 매거진</title><link>https://www.articket.kr/blog/1230-0112_daejeon.html</link><guid>https://www.articket.kr/blog/1230-0112_daejeon.html</guid><pubDate>2026-12-30</pubDate></item>
-<item><title>이번주 공연 — 충남 (12.30~01.12) | 아티켓 매거진</title><link>https://www.articket.kr/blog/1230-0112_chungnam.html</link><guid>https://www.articket.kr/blog/1230-0112_chungnam.html</guid><pubDate>2026-12-30</pubDate></item>
-<item><title>이번주 공연 — 충북 (12.30~01.12) | 아티켓 매거진</title><link>https://www.articket.kr/blog/1230-0112_chungbuk.html</link><guid>https://www.articket.kr/blog/1230-0112_chungbuk.html</guid><pubDate>2026-12-30</pubDate></item>
-<item><title>이번주 공연 — 강원 (12.30~01.12) | 아티켓 매거진</title><link>https://www.articket.kr/blog/1230-0112_gangwon.html</link><guid>https://www.articket.kr/blog/1230-0112_gangwon.html</guid><pubDate>2026-12-30</pubDate></item>
-<item><title>이번주 공연 — 전북 (12.30~01.12) | 아티켓 매거진</title><link>https://www.articket.kr/blog/1230-0112_jeonbuk.html</link><guid>https://www.articket.kr/blog/1230-0112_jeonbuk.html</guid><pubDate>2026-12-30</pubDate></item>
-<item><title>이번주 공연 — 광주 (12.30~01.12) | 아티켓 매거진</title><link>https://www.articket.kr/blog/1230-0112_gwangju.html</link><guid>https://www.articket.kr/blog/1230-0112_gwangju.html</guid><pubDate>2026-12-30</pubDate></item>
-<item><title>이번주 공연 — 전남 (12.30~01.12) | 아티켓 매거진</title><link>https://www.articket.kr/blog/1230-0112_jeonnam.html</link><guid>https://www.articket.kr/blog/1230-0112_jeonnam.html</guid><pubDate>2026-12-30</pubDate></item>
-<item><title>이번주 공연 — 세종 (12.30~01.12) | 아티켓 매거진</title><link>https://www.articket.kr/blog/1230-0112_sejong.html</link><guid>https://www.articket.kr/blog/1230-0112_sejong.html</guid><pubDate>2026-12-30</pubDate></item>
-<item><title>이번주 공연 — 제주 (12.30~01.12) | 아티켓 매거진</title><link>https://www.articket.kr/blog/1230-0112_jeju.html</link><guid>https://www.articket.kr/blog/1230-0112_jeju.html</guid><pubDate>2026-12-30</pubDate></item>
+<item><title>12.30~01.05 충북 공연 소식 — 아티켓</title><link>https://www.articket.kr/output/blog/blog/1230-0105_%EC%B6%A9%EB%B6%81.html</link><guid>https://www.articket.kr/output/blog/blog/1230-0105_%EC%B6%A9%EB%B6%81.html</guid><pubDate>2026-12-30</pubDate></item>
+<item><title>12.30~01.05 충남 공연 소식 — 아티켓</title><link>https://www.articket.kr/output/blog/blog/1230-0105_%EC%B6%A9%EB%82%A8.html</link><guid>https://www.articket.kr/output/blog/blog/1230-0105_%EC%B6%A9%EB%82%A8.html</guid><pubDate>2026-12-30</pubDate></item>
+<item><title>12.30~01.05 전북 공연 소식 — 아티켓</title><link>https://www.articket.kr/output/blog/blog/1230-0105_%EC%A0%84%EB%B6%81.html</link><guid>https://www.articket.kr/output/blog/blog/1230-0105_%EC%A0%84%EB%B6%81.html</guid><pubDate>2026-12-30</pubDate></item>
+<item><title>12.30~01.05 인천 공연 소식 — 아티켓</title><link>https://www.articket.kr/output/blog/blog/1230-0105_%EC%9D%B8%EC%B2%9C.html</link><guid>https://www.articket.kr/output/blog/blog/1230-0105_%EC%9D%B8%EC%B2%9C.html</guid><pubDate>2026-12-30</pubDate></item>
+<item><title>12.30~01.05 울산 공연 소식 — 아티켓</title><link>https://www.articket.kr/output/blog/blog/1230-0105_%EC%9A%B8%EC%82%B0.html</link><guid>https://www.articket.kr/output/blog/blog/1230-0105_%EC%9A%B8%EC%82%B0.html</guid><pubDate>2026-12-30</pubDate></item>
+<item><title>12.30~01.05 서울 공연 소식 — 아티켓</title><link>https://www.articket.kr/output/blog/blog/1230-0105_%EC%84%9C%EC%9A%B8.html</link><guid>https://www.articket.kr/output/blog/blog/1230-0105_%EC%84%9C%EC%9A%B8.html</guid><pubDate>2026-12-30</pubDate></item>
+<item><title>12.30~01.05 부산 공연 소식 — 아티켓</title><link>https://www.articket.kr/output/blog/blog/1230-0105_%EB%B6%80%EC%82%B0.html</link><guid>https://www.articket.kr/output/blog/blog/1230-0105_%EB%B6%80%EC%82%B0.html</guid><pubDate>2026-12-30</pubDate></item>
+<item><title>12.30~01.05 대전 공연 소식 — 아티켓</title><link>https://www.articket.kr/output/blog/blog/1230-0105_%EB%8C%80%EC%A0%84.html</link><guid>https://www.articket.kr/output/blog/blog/1230-0105_%EB%8C%80%EC%A0%84.html</guid><pubDate>2026-12-30</pubDate></item>
+<item><title>12.30~01.05 대구 공연 소식 — 아티켓</title><link>https://www.articket.kr/output/blog/blog/1230-0105_%EB%8C%80%EA%B5%AC.html</link><guid>https://www.articket.kr/output/blog/blog/1230-0105_%EB%8C%80%EA%B5%AC.html</guid><pubDate>2026-12-30</pubDate></item>
+<item><title>12.30~01.05 경북 공연 소식 — 아티켓</title><link>https://www.articket.kr/output/blog/blog/1230-0105_%EA%B2%BD%EB%B6%81.html</link><guid>https://www.articket.kr/output/blog/blog/1230-0105_%EA%B2%BD%EB%B6%81.html</guid><pubDate>2026-12-30</pubDate></item>
+<item><title>12.30~01.05 경남 공연 소식 — 아티켓</title><link>https://www.articket.kr/output/blog/blog/1230-0105_%EA%B2%BD%EB%82%A8.html</link><guid>https://www.articket.kr/output/blog/blog/1230-0105_%EA%B2%BD%EB%82%A8.html</guid><pubDate>2026-12-30</pubDate></item>
+<item><title>12.30~01.05 경기 공연 소식 — 아티켓</title><link>https://www.articket.kr/output/blog/blog/1230-0105_%EA%B2%BD%EA%B8%B0.html</link><guid>https://www.articket.kr/output/blog/blog/1230-0105_%EA%B2%BD%EA%B8%B0.html</guid><pubDate>2026-12-30</pubDate></item>
+<item><title>12.30~01.05 강원 공연 소식 — 아티켓</title><link>https://www.articket.kr/output/blog/blog/1230-0105_%EA%B0%95%EC%9B%90.html</link><guid>https://www.articket.kr/output/blog/blog/1230-0105_%EA%B0%95%EC%9B%90.html</guid><pubDate>2026-12-30</pubDate></item>
 </channel></rss>
