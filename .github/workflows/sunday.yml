@@ -31,6 +31,13 @@ jobs:
         run: |
           pip install --quiet pillow
           test -f requirements.txt && pip install --quiet -r requirements.txt || true
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-nanum
+
+      - name: build_cards.py 글꼴 경로 호환성 패치 (str/Path 모두 지원)
+        run: |
+          sed -i 's/if p\.exists():/if Path(str(p)).exists():/' build_cards.py
+          grep -n "Path(str(p))" build_cards.py || echo "패치 대상 줄 없음(이미 다른 형태) - 계속 진행"
 
       - name: 1) 공연 정보 수집 (KOPIS)
         env:
