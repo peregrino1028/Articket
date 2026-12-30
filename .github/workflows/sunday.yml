@@ -38,10 +38,35 @@ jobs:
           cp -f /usr/share/fonts/truetype/nanum/NanumGothicBold.ttf fonts/ 2>/dev/null || true
           echo "fonts/ 폴더:" && ls -la fonts/
 
-      - name: build_cards.py 글꼴 경로 호환성 패치 (import 자동 보장)
+      - name: build_cards.py 패치 (구문 + 한글 폰트 자동 탐색 폴백)
         run: |
           python3 -c "s=open('build_cards.py',encoding='utf-8').read(); s=s.replace('if p.exists():','if os.path.exists(str(p)):').replace('if Path(str(p)).exists():','if os.path.exists(str(p)):'); open('build_cards.py','w',encoding='utf-8').write(s); print('구문 패치 완료')"
           python3 -c "s=open('build_cards.py',encoding='utf-8').read(); open('build_cards.py','w',encoding='utf-8').write(s if 'import os' in s else 'import os' + chr(10) + s); print('import os 보장 완료')"
+          python3 - <<'PYEOF'
+          marker = "# --- autofallback"
+          fb = (
+              "\n# --- autofallback (sunday.yml 추가분) ---\n"
+              "import glob as _gf\n"
+              "import os as _of\n"
+              "def _font_path():\n"
+              "    for _p in ('fonts/NanumGothic.ttf', 'fonts/NanumGothicBold.ttf'):\n"
+              "        if _of.path.exists(_p):\n"
+              "            return _p\n"
+              "    _c = [f for f in _gf.glob('/usr/share/fonts/**/*', recursive=True) + _gf.glob('fonts/*')\n"
+              "          if f.lower().endswith(('.ttf', '.ttc', '.otf'))\n"
+              "          and any(k in f.lower() for k in ('nanum', 'cjk', 'korean'))]\n"
+              "    if not _c:\n"
+              "        raise FileNotFoundError('한글 폰트를 찾을 수 없습니다.')\n"
+              "    _reg = [f for f in _c if 'bold' not in f.lower()] or _c\n"
+              "    return _reg[0]\n"
+          )
+          s = open('build_cards.py', encoding='utf-8').read()
+          if marker not in s:
+              open('build_cards.py', 'w', encoding='utf-8').write(s + fb)
+              print('폰트 폴백 추가 완료')
+          else:
+              print('폰트 폴백 이미 적용됨')
+          PYEOF
 
       - name: 1) 공연 정보 수집 (KOPIS)
         env:
