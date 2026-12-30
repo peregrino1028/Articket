@@ -34,10 +34,10 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq fonts-nanum
 
-      - name: build_cards.py 글꼴 경로 호환성 패치 (str/Path 모두 지원)
+      - name: build_cards.py 글꼴 경로 호환성 패치 (import 자동 보장)
         run: |
-          sed -i 's/if p\.exists():/if Path(str(p)).exists():/' build_cards.py
-          grep -n "Path(str(p))" build_cards.py || echo "패치 대상 줄 없음(이미 다른 형태) - 계속 진행"
+          python3 -c "s=open('build_cards.py',encoding='utf-8').read(); s=s.replace('if p.exists():','if os.path.exists(str(p)):').replace('if Path(str(p)).exists():','if os.path.exists(str(p)):'); open('build_cards.py','w',encoding='utf-8').write(s); print('구문 패치 완료')"
+          python3 -c "s=open('build_cards.py',encoding='utf-8').read(); open('build_cards.py','w',encoding='utf-8').write(s if 'import os' in s else 'import os' + chr(10) + s); print('import os 보장 완료')"
 
       - name: 1) 공연 정보 수집 (KOPIS)
         env:
