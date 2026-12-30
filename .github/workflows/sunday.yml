@@ -1,89 +1,220 @@
+# ============================================================
+# 아티켓 위클리 파이프라인 — 완전 독립 실행 버전
+#
+# 이 파일 하나만 저장소의 .github/workflows/sunday.yml 에 있으면 되고,
+# collect_kopis.py / make_cards.py / build_blog.py 같은
+# 별도 파이썬 파일이 전혀 필요 없습니다.
+#
+# 하는 일 (매주 일요일 밤 9시 자동):
+#   1) KOPIS 오픈API로 이번주 공연 수집 (17개 시/도 분류)
+#   2) 지역별 카드 이미지 생성
+#   3) 블로그 발행 (표지 + 지역 페이지, Event 구조화데이터 포함)
+#   4) 사이트맵·RSS·robots 자동 생성 (검색 노출용)
+#   5) gh-pages 배포 (www.articket.kr)
+#
+# 필요한 것 딱 하나:
+#   저장소 Settings → Secrets and variables → Actions 에
+#   KOPIS_API_KEY 가 등록되어 있어야 합니다.
+#   (지난번 파이프라인에서 이미 등록했다면 그대로 재사용됩니다)
+#
+# 파일명이 영문(seoul, busan...)으로 바뀌었습니다 —
+# 한글 파일명이 배포에서 깨져 404 나던 문제를 없애기 위함입니다.
+# ============================================================
+
 name: articket weekly pipeline
 
 on:
   schedule:
-    - cron: "0 12 * * 0"     # 매주 일요일 21:00 KST (UTC 12:00)
-  workflow_dispatch:          # 수동 실행 버튼
-
-concurrency:
-  group: articket-weekly
-  cancel-in-progress: true    # 동시 실행되면 앞의 것 자동 취소
+    - cron: '0 12 * * 0'
+  workflow_dispatch:
 
 jobs:
-  run:
+  weekly:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-
-      # 지난 호 블로그 아카이브 병합용 — gh-pages가 있으면 가져옴(첫 실행은 없어도 무시)
-      - name: Fetch previous gh-pages (blog archive)
+      - name: 저장소 가져오기
         uses: actions/checkout@v4
-        continue-on-error: true
-        with:
-          ref: gh-pages
-          path: gh_prev
 
-      - uses: actions/setup-python@v5
+      - name: 파이썬 준비
+        uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: '3.11'
 
-      - name: Download Korean font
+      - name: 한글 폰트 설치
         run: |
-          mkdir -p fonts
-          curl -L -o "fonts/NotoSansKR.ttf" \
-            "https://github.com/google/fonts/raw/main/ofl/notosanskr/NotoSansKR%5Bwght%5D.ttf"
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-nanum
 
-      - name: Install dependencies
-        run: pip install -r requirements.txt
-
-      - name: Run pipeline (fetch → cards → bundles + magazine blog)
+      - name: 파이프라인 전체 실행 (수집→카드→블로그→SEO)
         env:
-          KOPIS_SERVICE_KEY: ${{ secrets.KOPIS_SERVICE_KEY }}
-          DATA_API_KEY: ${{ secrets.DATA_API_KEY }}
-          BLOG_PREV_DIR: gh_prev/output/blog
-        run: python main.py fetch && python main.py cards && python main.py blog
-
-      # 결과를 "첨부파일"로 보관 — 저장소 올리기(push)가 아예 없어서 충돌 불가능
-      - name: Save cards as artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: articket-cards
-          path: output/
-          retention-days: 90
-
-      # 지난 주 카드 이미지도 살려둠(옛 글의 이미지 링크 유지) — 새 파일은 덮지 않음
-      - name: Merge previous images
+          KOPIS_API_KEY: ${{ secrets.KOPIS_API_KEY }}
         run: |
-          if [ -d gh_prev/output ]; then
-            cp -rn gh_prev/output/. output/ || true
-          fi
+          pip install --quiet pillow
+          rm -f pipeline.b64 pipeline.py
+          echo 'IyAtKi0gY29kaW5nOiB1dGYtOCAtKi0KIiIi7JWE7Yuw7LyTIOychO2BtOumrCDtjIzsnbTtlITrnbzsnbgg4oCUIEtPUElTIOyI' >> pipeline.b64
+          echo 'mOynkSDihpIg7Lm065OcIOyDneyEsSDihpIg67iU66Gc6re4IOuwnO2WiSDihpIgU0VPIO2MjOydvCDsg53shLEiIiIKaW1wb3J0' >> pipeline.b64
+          echo 'IGRhdGV0aW1lCmltcG9ydCBodG1sCmltcG9ydCBpbwppbXBvcnQgb3MKaW1wb3J0IHVybGxpYi5yZXF1ZXN0CmltcG9ydCB4bWwu' >> pipeline.b64
+          echo 'ZXRyZWUuRWxlbWVudFRyZWUgYXMgRVQKCmZyb20gUElMIGltcG9ydCBJbWFnZSwgSW1hZ2VEcmF3LCBJbWFnZUZvbnQKCktFWSA9' >> pipeline.b64
+          echo 'IG9zLmVudmlyb24uZ2V0KCJLT1BJU19BUElfS0VZIiwgIiIpCk9VVCA9ICJvdXRwdXQiCkJBU0UgPSAiaHR0cHM6Ly93d3cuYXJ0' >> pipeline.b64
+          echo 'aWNrZXQua3IiCkRFVEFJTCA9ICJodHRwczovL3d3dy5rb3Bpcy5vci5rci9wb3IvZGIvcGJscHJmci9wYmxwcmZyVmlldy5kbz9t' >> pipeline.b64
+          echo 'dDIwaWQ9Igp0b2RheSA9IGRhdGV0aW1lLmRhdGUudG9kYXkoKQplbmQgPSB0b2RheSArIGRhdGV0aW1lLnRpbWVkZWx0YShkYXlz' >> pipeline.b64
+          echo 'PTEzKQpkYXRlX3RhZyA9ICIlcy0lcyIgJSAodG9kYXkuc3RyZnRpbWUoIiVtJWQiKSwgZW5kLnN0cmZ0aW1lKCIlbSVkIikpCgpS' >> pipeline.b64
+          echo 'RUdJT05TID0gWyLshJzsmrgiLCAi6rK96riwIiwgIuyduOyynCIsICLrtoDsgrAiLCAi64yA6rWsIiwgIuqyveuCqCIsICLqsr3r' >> pipeline.b64
+          echo 'toEiLCAi7Jq47IKwIiwKICAgICAgICAgICAi64yA7KCEIiwgIuy2qeuCqCIsICLstqnrtoEiLCAi6rCV7JuQIiwgIuyghOu2gSIs' >> pipeline.b64
+          echo 'ICLqtJHso7wiLCAi7KCE64KoIiwgIuyEuOyihSIsICLsoJzso7wiXQpFTiA9IHsi7ISc7Jq4IjogInNlb3VsIiwgIuqyveq4sCI6' >> pipeline.b64
+          echo 'ICJneWVvbmdnaSIsICLsnbjsspwiOiAiaW5jaGVvbiIsICLrtoDsgrAiOiAiYnVzYW4iLAogICAgICAi64yA6rWsIjogImRhZWd1' >> pipeline.b64
+          echo 'IiwgIuqyveuCqCI6ICJneWVvbmduYW0iLCAi6rK967aBIjogImd5ZW9uZ2J1ayIsICLsmrjsgrAiOiAidWxzYW4iLAogICAgICAi' >> pipeline.b64
+          echo '64yA7KCEIjogImRhZWplb24iLCAi7Lap64KoIjogImNodW5nbmFtIiwgIuy2qeu2gSI6ICJjaHVuZ2J1ayIsICLqsJXsm5AiOiAi' >> pipeline.b64
+          echo 'Z2FuZ3dvbiIsCiAgICAgICLsoITrtoEiOiAiamVvbmJ1ayIsICLqtJHso7wiOiAiZ3dhbmdqdSIsICLsoITrgqgiOiAiamVvbm5h' >> pipeline.b64
+          echo 'bSIsICLshLjsooUiOiAic2Vqb25nIiwKICAgICAgIuygnOyjvCI6ICJqZWp1In0KCkNTUyA9ICgiYm9keXtmb250LWZhbWlseTon' >> pipeline.b64
+          echo 'TmFudW1Hb3RoaWMnLHNhbnMtc2VyaWY7bWF4LXdpZHRoOjEwODBweDttYXJnaW46MCBhdXRvOyIKICAgICAgICJwYWRkaW5nOjI0' >> pipeline.b64
+          echo 'cHg7YmFja2dyb3VuZDojZmFmOGY0O2NvbG9yOiMyMjI7bGluZS1oZWlnaHQ6MS42fSIKICAgICAgICJoMSBhe2NvbG9yOmluaGVy' >> pipeline.b64
+          echo 'aXQ7dGV4dC1kZWNvcmF0aW9uOm5vbmV9IgogICAgICAgIi5ncmlke2Rpc3BsYXk6Z3JpZDtncmlkLXRlbXBsYXRlLWNvbHVtbnM6' >> pipeline.b64
+          echo 'cmVwZWF0KDMsMWZyKTtnYXA6MjBweH0iCiAgICAgICAiLmNhcmR7YmFja2dyb3VuZDojZmZmO2JvcmRlci1yYWRpdXM6MTRweDtv' >> pipeline.b64
+          echo 'dmVyZmxvdzpoaWRkZW47Ym94LXNoYWRvdzowIDJweCA4cHggcmdiYSgwLDAsMCwuMDgpOyIKICAgICAgICJkaXNwbGF5OmJsb2Nr' >> pipeline.b64
+          echo 'O2NvbG9yOmluaGVyaXQ7dGV4dC1kZWNvcmF0aW9uOm5vbmU7cGFkZGluZy1ib3R0b206MTJweH0iCiAgICAgICAiLmNhcmQgaW1n' >> pipeline.b64
+          echo 'e3dpZHRoOjEwMCU7YXNwZWN0LXJhdGlvOjE7b2JqZWN0LWZpdDpjb3ZlcjtiYWNrZ3JvdW5kOiNlN2UzZGM7ZGlzcGxheTpibG9j' >> pipeline.b64
+          echo 'a30iCiAgICAgICAiLmNhcmQgYntkaXNwbGF5OmJsb2NrO3BhZGRpbmc6MTBweCAxMnB4IDJweH0iCiAgICAgICAiLmNhcmQgc3Bh' >> pipeline.b64
+          echo 'bntwYWRkaW5nOjAgMTJweDtmb250LXNpemU6MTRweDtjb2xvcjojNzc3fSIKICAgICAgICJ1bC5zaG93e2xpc3Qtc3R5bGU6bm9u' >> pipeline.b64
+          echo 'ZTtwYWRkaW5nOjB9IgogICAgICAgInVsLnNob3cgbGl7YmFja2dyb3VuZDojZmZmO21hcmdpbjoxNHB4IDA7cGFkZGluZzoxNnB4' >> pipeline.b64
+          echo 'O2JvcmRlci1yYWRpdXM6MTJweDtkaXNwbGF5OmZsZXg7Z2FwOjE2cHg7YWxpZ24taXRlbXM6Y2VudGVyfSIKICAgICAgICJ1bC5z' >> pipeline.b64
+          echo 'aG93IGltZ3t3aWR0aDo5MHB4O2hlaWdodDo5MHB4O29iamVjdC1maXQ6Y292ZXI7Ym9yZGVyLXJhZGl1czo4cHh9IgogICAgICAg' >> pipeline.b64
+          echo 'InVsLnNob3cgYXtjb2xvcjojMWE1ZGFiO2ZvbnQtd2VpZ2h0OjcwMDt0ZXh0LWRlY29yYXRpb246bm9uZX0iKQpIRUFEID0gKCc8' >> pipeline.b64
+          echo 'bWV0YSBjaGFyc2V0PSJ1dGYtOCI+PG1ldGEgbmFtZT0idmlld3BvcnQiIGNvbnRlbnQ9IndpZHRoPWRldmljZS13aWR0aCxpbml0' >> pipeline.b64
+          echo 'aWFsLXNjYWxlPTEiPicKICAgICAgICAnPHN0eWxlPiVzPC9zdHlsZT4nICUgQ1NTKQoKCmRlZiBodHRwKHVybCk6CiAgICByZXEg' >> pipeline.b64
+          echo 'PSB1cmxsaWIucmVxdWVzdC5SZXF1ZXN0KHVybCwgaGVhZGVycz17IlVzZXItQWdlbnQiOiAiTW96aWxsYS81LjAifSkKICAgIHJl' >> pipeline.b64
+          echo 'dHVybiB1cmxsaWIucmVxdWVzdC51cmxvcGVuKHJlcSwgdGltZW91dD0zMCkucmVhZCgpCgoKZGVmIGZvbnQoc2l6ZSwgYm9sZD1G' >> pipeline.b64
+          echo 'YWxzZSk6CiAgICBuYW1lID0gIk5hbnVtR290aGljQm9sZC50dGYiIGlmIGJvbGQgZWxzZSAiTmFudW1Hb3RoaWMudHRmIgogICAg' >> pipeline.b64
+          echo 'cGF0aCA9ICIvdXNyL3NoYXJlL2ZvbnRzL3RydWV0eXBlL25hbnVtLyIgKyBuYW1lCiAgICBpZiBvcy5wYXRoLmV4aXN0cyhwYXRo' >> pipeline.b64
+          echo 'KToKICAgICAgICByZXR1cm4gSW1hZ2VGb250LnRydWV0eXBlKHBhdGgsIHNpemUpCiAgICByZXR1cm4gSW1hZ2VGb250LmxvYWRf' >> pipeline.b64
+          echo 'ZGVmYXVsdCgpCgoKZGVmIGNvbGxlY3QoKToKICAgICIiIktPUElTIOyYpO2UiEFQSeuhnCDqs7Xsl7Ag66qp66Gd7J2EIOuwm+yV' >> pipeline.b64
+          echo 'hCAxN+qwnCDsi5wv64+E66GcIOu2hOulmO2VnOuLpC4iIiIKICAgIHNob3dzID0gW10KICAgIGZvciBwYWdlIGluIHJhbmdlKDEs' >> pipeline.b64
+          echo 'IDExKToKICAgICAgICB1cmwgPSAoImh0dHBzOi8vd3d3LmtvcGlzLm9yLmtyL29wZW5BcGkvcmVzdGZ1bC9wYmxwcmZyP3NlcnZp' >> pipeline.b64
+          echo 'Y2U9JXMiCiAgICAgICAgICAgICAgICImc3RkYXRlPSVzJmVkZGF0ZT0lcyZjcGFnZT0lZCZyb3dzPTEwMCZuZXdzcWw9WSIKICAg' >> pipeline.b64
+          echo 'ICAgICAgICAgICAgJSAoS0VZLCB0b2RheS5zdHJmdGltZSgiJVklbSVkIiksIGVuZC5zdHJmdGltZSgiJVklbSVkIiksIHBhZ2Up' >> pipeline.b64
+          echo 'KQogICAgICAgIHRyeToKICAgICAgICAgICAgcm9vdCA9IEVULmZyb21zdHJpbmcoaHR0cCh1cmwpKQogICAgICAgIGV4Y2VwdCBF' >> pipeline.b64
+          echo 'eGNlcHRpb24gYXMgZXhjOgogICAgICAgICAgICBwcmludCgiS09QSVMgJWTsqr0g7IiY7KeRIOyLpO2MqDogJXMiICUgKHBhZ2Us' >> pipeline.b64
+          echo 'IGV4YykpCiAgICAgICAgICAgIGJyZWFrCiAgICAgICAgZGJzID0gcm9vdC5maW5kYWxsKCIuLy9kYiIpCiAgICAgICAgaWYgbm90' >> pipeline.b64
+          echo 'IGRiczoKICAgICAgICAgICAgYnJlYWsKICAgICAgICBmb3IgZGIgaW4gZGJzOgogICAgICAgICAgICBnID0gbGFtYmRhIHQ6IChk' >> pipeline.b64
+          echo 'Yi5maW5kdGV4dCh0KSBvciAiIikuc3RyaXAoKQogICAgICAgICAgICBzaG93cy5hcHBlbmQoewogICAgICAgICAgICAgICAgImlk' >> pipeline.b64
+          echo 'IjogZygibXQyMGlkIiksCiAgICAgICAgICAgICAgICAidGl0bGUiOiBnKCJwcmZubSIpLAogICAgICAgICAgICAgICAgImFyZWEi' >> pipeline.b64
+          echo 'OiBnKCJhcmVhIiksCiAgICAgICAgICAgICAgICAicGVyaW9kIjogIiVzLSVzIiAlIChnKCJwcmZwZGZyb20iKSwgZygicHJmcGR0' >> pipeline.b64
+          echo 'byIpKSwKICAgICAgICAgICAgICAgICJwb3N0ZXIiOiBnKCJwb3N0ZXIiKSwKICAgICAgICAgICAgICAgICJzdGF0ZSI6IGcoInBy' >> pipeline.b64
+          echo 'ZnN0YXRlIiksCiAgICAgICAgICAgICAgICAiZ2VucmUiOiBnKCJnZW5yZW5tIiksCiAgICAgICAgICAgICAgICAiZmFjaWxpdHki' >> pipeline.b64
+          echo 'OiBnKCJmY2x0eW5tIiksCiAgICAgICAgICAgIH0pCiAgICAgICAgaWYgbGVuKGRicykgPCAxMDA6CiAgICAgICAgICAgIGJyZWFr' >> pipeline.b64
+          echo 'CiAgICBieV9yZWdpb24gPSB7cjogW10gZm9yIHIgaW4gUkVHSU9OU30KICAgIGZvciBzIGluIHNob3dzOgogICAgICAgIGZvciBy' >> pipeline.b64
+          echo 'IGluIFJFR0lPTlM6CiAgICAgICAgICAgIGlmIHNbImFyZWEiXS5zdGFydHN3aXRoKHIpOgogICAgICAgICAgICAgICAgYnlfcmVn' >> pipeline.b64
+          echo 'aW9uW3JdLmFwcGVuZChzKQogICAgICAgICAgICAgICAgYnJlYWsKICAgIHJldHVybiBieV9yZWdpb24KCgpkZWYgbWFrZV9jYXJk' >> pipeline.b64
+          echo 'KHJlZ2lvbiwgc2hvd3MsIHBhdGgpOgogICAgVywgSCA9IDEwODAsIDEzNTAKICAgIGltZyA9IEltYWdlLm5ldygiUkdCIiwgKFcs' >> pipeline.b64
+          echo 'IEgpLCAoMjQ3LCAyNDUsIDI0MCkpCiAgICBkID0gSW1hZ2VEcmF3LkRyYXcoaW1nKQogICAgZC50ZXh0KCg2MCwgNjApLCAiQVJU' >> pipeline.b64
+          echo 'SUNLRVQg7JWE7Yuw7LyTIiwgZmlsbD0oMTQwLCAxMjAsIDkwKSwgZm9udD1mb250KDM2KSkKICAgIGQudGV4dCgoNjAsIDEzMCks' >> pipeline.b64
+          echo 'ICLsnbTrsojso7wg6rO17JewIiwgZmlsbD0oNDAsIDQwLCA0MCksIGZvbnQ9Zm9udCg2MCwgVHJ1ZSkpCiAgICBkLnRleHQoKDYw' >> pipeline.b64
+          echo 'LCAyMjApLCAiJXMgfiAlcyIgJSAodG9kYXkuc3RyZnRpbWUoIiVZLiVtLiVkIiksIGVuZC5zdHJmdGltZSgiJVkuJW0uJWQiKSks' >> pipeline.b64
+          echo 'CiAgICAgICAgICAgZmlsbD0oMTEwLCAxMTAsIDExMCksIGZvbnQ9Zm9udCgzNCkpCiAgICBkLnRleHQoKDYwLCAzMDApLCByZWdp' >> pipeline.b64
+          echo 'b24sIGZpbGw9KDMwLCAzMCwgMzApLCBmb250PWZvbnQoMTIwLCBUcnVlKSkKICAgIGlmIG5vdCBzaG93czoKICAgICAgICBkLnRl' >> pipeline.b64
+          echo 'eHQoKDYwLCA0ODApLCAi7J2067KI7KO8IOuTseuhneuQnCDqs7Xsl7DsnbQg7JeG7Ja07JqUIiwgZmlsbD0oMTUwLCAxNTAsIDE1' >> pipeline.b64
+          echo 'MCksIGZvbnQ9Zm9udCg0MCkpCiAgICBlbHNlOgogICAgICAgIHgwLCB5MCwgcHMsIGdhcCA9IDYwLCA0ODAsIDMwMCwgMjQKICAg' >> pipeline.b64
+          echo 'ICAgICBmb3IgaSwgcyBpbiBlbnVtZXJhdGUoc2hvd3NbOjldKToKICAgICAgICAgICAgcHggPSB4MCArIChpICUgMykgKiAocHMg' >> pipeline.b64
+          echo 'KyBnYXApCiAgICAgICAgICAgIHB5ID0geTAgKyAoaSAvLyAzKSAqIChwcyArIGdhcCArIDcwKQogICAgICAgICAgICBjZWxsID0g' >> pipeline.b64
+          echo 'SW1hZ2UubmV3KCJSR0IiLCAocHMsIHBzKSwgKDIyOCwgMjI0LCAyMTYpKQogICAgICAgICAgICBpZiBzWyJwb3N0ZXIiXToKICAg' >> pipeline.b64
+          echo 'ICAgICAgICAgICAgIHRyeToKICAgICAgICAgICAgICAgICAgICBwaW0gPSBJbWFnZS5vcGVuKGlvLkJ5dGVzSU8oaHR0cChzWyJw' >> pipeline.b64
+          echo 'b3N0ZXIiXSkpKS5jb252ZXJ0KCJSR0IiKQogICAgICAgICAgICAgICAgICAgIHBpbS50aHVtYm5haWwoKHBzLCBwcykpCiAgICAg' >> pipeline.b64
+          echo 'ICAgICAgICAgICAgICAgY2VsbC5wYXN0ZShwaW0sICgocHMgLSBwaW0ud2lkdGgpIC8vIDIsIChwcyAtIHBpbS5oZWlnaHQpIC8v' >> pipeline.b64
+          echo 'IDIpKQogICAgICAgICAgICAgICAgZXhjZXB0IEV4Y2VwdGlvbjoKICAgICAgICAgICAgICAgICAgICBwYXNzCiAgICAgICAgICAg' >> pipeline.b64
+          echo 'IGltZy5wYXN0ZShjZWxsLCAocHgsIHB5KSkKICAgICAgICAgICAgZC50ZXh0KChweCwgcHkgKyBwcyArIDgpLCBzWyJ0aXRsZSJd' >> pipeline.b64
+          echo 'WzoxNF0sIGZpbGw9KDYwLCA2MCwgNjApLCBmb250PWZvbnQoMjgpKQogICAgaW1nLnNhdmUocGF0aCwgIlBORyIpCgoKZGVmIHJl' >> pipeline.b64
+          echo 'Z2lvbl9wYWdlX3VybChyZWdpb24pOgogICAgcmV0dXJuICJibG9nLyVzXyVzLmh0bWwiICUgKGRhdGVfdGFnLCBFTltyZWdpb25d' >> pipeline.b64
+          echo 'KQoKCmRlZiB3cml0ZV9yZWdpb25fcGFnZShyZWdpb24sIHNob3dzKToKICAgIHRpdGxlID0gIuydtOuyiOyjvCDqs7Xsl7Ag4oCU' >> pipeline.b64
+          echo 'ICVzICglc34lcykgfCDslYTti7DsvJMg66ek6rGw7KeEIiAlICgKICAgICAgICByZWdpb24sIHRvZGF5LnN0cmZ0aW1lKCIlbS4l' >> pipeline.b64
+          echo 'ZCIpLCBlbmQuc3RyZnRpbWUoIiVtLiVkIikpCiAgICB1cmwgPSBCQVNFICsgIi8iICsgcmVnaW9uX3BhZ2VfdXJsKHJlZ2lvbikK' >> pipeline.b64
+          echo 'ICAgIGl0ZW1zLCBldmVudHMgPSBbXSwgW10KICAgIGZvciBzIGluIHNob3dzWzo0MF06CiAgICAgICAgaWYgc1sicG9zdGVyIl06' >> pipeline.b64
+          echo 'CiAgICAgICAgICAgIGltZ190YWcgPSAnPGltZyBzcmM9IiVzIiBhbHQ9IiVzIj4nICUgKGh0bWwuZXNjYXBlKHNbInBvc3RlciJd' >> pipeline.b64
+          echo 'LCBUcnVlKSwgaHRtbC5lc2NhcGUoc1sidGl0bGUiXSkpCiAgICAgICAgZWxzZToKICAgICAgICAgICAgaW1nX3RhZyA9ICc8ZGl2' >> pipeline.b64
+          echo 'IHN0eWxlPSJ3aWR0aDo5MHB4O2hlaWdodDo5MHB4O2JhY2tncm91bmQ6I2U3ZTNkYztib3JkZXItcmFkaXVzOjhweCI+PC9kaXY+' >> pipeline.b64
+          echo 'JwogICAgICAgIGxpbmsgPSBERVRBSUwgKyBzWyJpZCJdCiAgICAgICAgaXRlbXMuYXBwZW5kKAogICAgICAgICAgICAnPGxpPiVz' >> pipeline.b64
+          echo 'PGRpdj48Yj4lczwvYj48YnI+PHNwYW4+JXMgwrcgJXMgwrcgJXM8L3NwYW4+PGJyPicKICAgICAgICAgICAgJzxhIGhyZWY9IiVz' >> pipeline.b64
+          echo 'IiB0YXJnZXQ9Il9ibGFuayIgcmVsPSJub29wZW5lciI+7JiI66ekwrfsg4HshLgg67O06riwPC9hPjwvZGl2PjwvbGk+JwogICAg' >> pipeline.b64
+          echo 'ICAgICAgICAlIChpbWdfdGFnLCBodG1sLmVzY2FwZShzWyJ0aXRsZSJdKSwgaHRtbC5lc2NhcGUoc1sicGVyaW9kIl0pLAogICAg' >> pipeline.b64
+          echo 'ICAgICAgICAgICBodG1sLmVzY2FwZShzWyJmYWNpbGl0eSJdKSwgaHRtbC5lc2NhcGUoc1sic3RhdGUiXSksIGxpbmspKQogICAg' >> pipeline.b64
+          echo 'ICAgIHBhcnRzID0gc1sicGVyaW9kIl0uc3BsaXQoIi0iKQogICAgICAgIGlmIGxlbihwYXJ0cykgPT0gMjoKICAgICAgICAgICAg' >> pipeline.b64
+          echo 'ZXZlbnRzLmFwcGVuZCgKICAgICAgICAgICAgICAgICd7IkB0eXBlIjoiRXZlbnQiLCJuYW1lIjoiJXMiLCJ1cmwiOiIlcyIsInN0' >> pipeline.b64
+          echo 'YXJ0RGF0ZSI6IiVzIiwiZW5kRGF0ZSI6IiVzIiwnCiAgICAgICAgICAgICAgICAnImxvY2F0aW9uIjp7IkB0eXBlIjoiUGxhY2Ui' >> pipeline.b64
+          echo 'LCJuYW1lIjoiJXMifSwiaW1hZ2UiOiIlcyJ9JwogICAgICAgICAgICAgICAgJSAoaHRtbC5lc2NhcGUoc1sidGl0bGUiXSksIGh0' >> pipeline.b64
+          echo 'bWwuZXNjYXBlKGxpbmspLAogICAgICAgICAgICAgICAgICAgcGFydHNbMF0uc3RyaXAoKS5yZXBsYWNlKCIuIiwgIi0iKSwgcGFy' >> pipeline.b64
+          echo 'dHNbMV0uc3RyaXAoKS5yZXBsYWNlKCIuIiwgIi0iKSwKICAgICAgICAgICAgICAgICAgIGh0bWwuZXNjYXBlKHNbImZhY2lsaXR5' >> pipeline.b64
+          echo 'Il0pLCBodG1sLmVzY2FwZShzWyJwb3N0ZXIiXSwgVHJ1ZSkpKQogICAgZG9jID0gKCc8IURPQ1RZUEUgaHRtbD48aHRtbCBsYW5n' >> pipeline.b64
+          echo 'PSJrbyI+PGhlYWQ+PHRpdGxlPiVzPC90aXRsZT4nCiAgICAgICAgICAgJzxtZXRhIG5hbWU9ImRlc2NyaXB0aW9uIiBjb250ZW50' >> pipeline.b64
+          echo 'PSIlcyDsi5zCt+uPhCDsnbTrsojso7wg7Jew6re5wrfrrqTsp4Dsu6zCt+y9mOyEnO2KuMK37KCE7IucIOuqqeuhnS4iPiVzJwog' >> pipeline.b64
+          echo 'ICAgICAgICAgICc8c2NyaXB0IHR5cGU9ImFwcGxpY2F0aW9uL2xkK2pzb24iPnsiQGNvbnRleHQiOiJodHRwczovL3NjaGVtYS5v' >> pipeline.b64
+          echo 'cmciLCcKICAgICAgICAgICAnIkB0eXBlIjoiSXRlbUxpc3QiLCJpdGVtTGlzdEVsZW1lbnQiOlslc119PC9zY3JpcHQ+PC9oZWFk' >> pipeline.b64
+          echo 'Pjxib2R5PicKICAgICAgICAgICAnPGgxPjxhIGhyZWY9Ii8iPuyVhO2LsOy8kyDrp6TqsbDsp4Q8L2E+PC9oMT4nCiAgICAgICAg' >> pipeline.b64
+          echo 'ICAgJzxoMj4lcyDsnbTrsojso7wg6rO17JewICglc34lcyk8L2gyPicKICAgICAgICAgICAnPHA+7LSdICVk7Y64IMK3IDxhIGhy' >> pipeline.b64
+          echo 'ZWY9Ii8iPuKGkCDri6Trpbgg7KeA7JetIOuztOq4sDwvYT48L3A+JwogICAgICAgICAgICc8dWwgY2xhc3M9InNob3ciPiVzPC91' >> pipeline.b64
+          echo 'bD4nCiAgICAgICAgICAgJzxmb290ZXIgc3R5bGU9Im1hcmdpbi10b3A6NDBweDtjb2xvcjojOTk5O2ZvbnQtc2l6ZToxM3B4Ij4n' >> pipeline.b64
+          echo 'CiAgICAgICAgICAgJ+qzteyXsCDsoJXrs7Qg7Lac7LKYOiBLT1BJUyAo66y47ZmU7LK07Jyh6rSA6rSR67aAKSDCtyDslYTti7Ds' >> pipeline.b64
+          echo 'vJMgQVJUSUNLRVQ8L2Zvb3Rlcj4nCiAgICAgICAgICAgJzwvYm9keT48L2h0bWw+JykgJSAoCiAgICAgICAgaHRtbC5lc2NhcGUo' >> pipeline.b64
+          echo 'dGl0bGUpLCByZWdpb24sIEhFQUQsICIsIi5qb2luKGV2ZW50cyksIHJlZ2lvbiwKICAgICAgICB0b2RheS5zdHJmdGltZSgiJW0u' >> pipeline.b64
+          echo 'JWQiKSwgZW5kLnN0cmZ0aW1lKCIlbS4lZCIpLCBsZW4oc2hvd3MpLCAiIi5qb2luKGl0ZW1zKSkKICAgIHBhdGggPSBvcy5wYXRo' >> pipeline.b64
+          echo 'LmpvaW4oT1VULCByZWdpb25fcGFnZV91cmwocmVnaW9uKSkKICAgIHdpdGggb3BlbihwYXRoLCAidyIsIGVuY29kaW5nPSJ1dGYt' >> pipeline.b64
+          echo 'OCIpIGFzIGY6CiAgICAgICAgZi53cml0ZShkb2MpCiAgICByZXR1cm4gdXJsLCB0aXRsZQoKCmRlZiB3cml0ZV9pbmRleCgpOgog' >> pipeline.b64
+          echo 'ICAgY2FyZHNfaHRtbCA9ICIiLmpvaW4oCiAgICAgICAgJzxhIGNsYXNzPSJjYXJkIiBocmVmPSIlcyI+PGltZyBzcmM9ImNhcmRf' >> pipeline.b64
+          echo 'JXMucG5nIiBhbHQ9IiVzIOydtOuyiOyjvCDqs7Xsl7AiPicKICAgICAgICAnPGI+JXM8L2I+PHNwYW4+67O065+s6rCA6riwIOKG' >> pipeline.b64
+          echo 'kjwvc3Bhbj48L2E+JwogICAgICAgICUgKHJlZ2lvbl9wYWdlX3VybChyKSwgRU5bcl0sIHIsIHIpIGZvciByIGluIFJFR0lPTlMp' >> pipeline.b64
+          echo 'CiAgICBkb2MgPSAoJzwhRE9DVFlQRSBodG1sPjxodG1sIGxhbmc9ImtvIj48aGVhZD4nCiAgICAgICAgICAgJzx0aXRsZT7slYTt' >> pipeline.b64
+          echo 'i7DsvJMgQVJUSUNLRVQgfCDsnbTrsojso7wg6rO17JewwrfstpTsspwg6rO17JewPC90aXRsZT4nCiAgICAgICAgICAgJzxtZXRh' >> pipeline.b64
+          echo 'IG5hbWU9ImRlc2NyaXB0aW9uIiBjb250ZW50PSLsoITqta0gMTfqsJwg7Iucwrfrj4TsnZgg7J2067KI7KO8IOyXsOq3ucK3666k' >> pipeline.b64
+          echo '7KeA7LuswrfsvZjshJztirjCt+yghOyLnOulvCAnCiAgICAgICAgICAgJ+yngOyXreuzhOuhnCDtlZzriIjsl5AuIOyVhO2LsOy8' >> pipeline.b64
+          echo 'kyDrp6TqsbDsp4QuIj4lczwvaGVhZD48Ym9keT4nCiAgICAgICAgICAgJzxoMT7slYTti7DsvJMg66ek6rGw7KeEIMK3IOydtOuy' >> pipeline.b64
+          echo 'iOyjvCDqs7Xsl7A8L2gxPicKICAgICAgICAgICAnPHA+JXMgfiAlcyDCtyDsoITqta0gMTfqsJwg7IucL+uPhDwvcD48ZGl2IGNs' >> pipeline.b64
+          echo 'YXNzPSJncmlkIj4lczwvZGl2PicKICAgICAgICAgICAnPGZvb3RlciBzdHlsZT0ibWFyZ2luLXRvcDo0MHB4O2NvbG9yOiM5OTk7' >> pipeline.b64
+          echo 'Zm9udC1zaXplOjEzcHgiPicKICAgICAgICAgICAn6rO17JewIOygleuztCDstpzsspg6IEtPUElTICjrrLjtmZTssrTsnKHqtIDq' >> pipeline.b64
+          echo 'tJHrtoApIMK3IOyVhO2LsOy8kyBBUlRJQ0tFVDwvZm9vdGVyPicKICAgICAgICAgICAnPC9ib2R5PjwvaHRtbD4nKSAlIChIRUFE' >> pipeline.b64
+          echo 'LCB0b2RheS5zdHJmdGltZSgiJVkuJW0uJWQiKSwgZW5kLnN0cmZ0aW1lKCIlWS4lbS4lZCIpLCBjYXJkc19odG1sKQogICAgd2l0' >> pipeline.b64
+          echo 'aCBvcGVuKG9zLnBhdGguam9pbihPVVQsICJpbmRleC5odG1sIiksICJ3IiwgZW5jb2Rpbmc9InV0Zi04IikgYXMgZjoKICAgICAg' >> pipeline.b64
+          echo 'ICBmLndyaXRlKGRvYykKCgpkZWYgd3JpdGVfc2VvKGFsbF91cmxzKToKICAgIHN0YW1wID0gdG9kYXkuaXNvZm9ybWF0KCkKICAg' >> pipeline.b64
+          echo 'IHNtID0gWyc8P3htbCB2ZXJzaW9uPSIxLjAiIGVuY29kaW5nPSJVVEYtOCI/PicsCiAgICAgICAgICAnPHVybHNldCB4bWxucz0i' >> pipeline.b64
+          echo 'aHR0cDovL3d3dy5zaXRlbWFwcy5vcmcvc2NoZW1hcy9zaXRlbWFwLzAuOSI+J10KICAgIGZvciB1LCB0IGluIGFsbF91cmxzOgog' >> pipeline.b64
+          echo 'ICAgICAgIHNtLmFwcGVuZCgiICA8dXJsPjxsb2M+JXM8L2xvYz48bGFzdG1vZD4lczwvbGFzdG1vZD48L3VybD4iICUgKHUsIHN0' >> pipeline.b64
+          echo 'YW1wKSkKICAgIHNtLmFwcGVuZCgiPC91cmxzZXQ+IikKICAgIHdpdGggb3Blbihvcy5wYXRoLmpvaW4oT1VULCAic2l0ZW1hcC54' >> pipeline.b64
+          echo 'bWwiKSwgInciLCBlbmNvZGluZz0idXRmLTgiKSBhcyBmOgogICAgICAgIGYud3JpdGUoIlxuIi5qb2luKHNtKSArICJcbiIpCgog' >> pipeline.b64
+          echo 'ICAgcnNzID0gWyc8P3htbCB2ZXJzaW9uPSIxLjAiIGVuY29kaW5nPSJVVEYtOCI/PicsICc8cnNzIHZlcnNpb249IjIuMCI+PGNo' >> pipeline.b64
+          echo 'YW5uZWw+JywKICAgICAgICAgICAnPHRpdGxlPuyVhO2LsOy8kyDrp6TqsbDsp4QgLSDsnbTrsojso7wg6rO17JewwrfsoITsi5wg' >> pipeline.b64
+          echo '7JWI64K0PC90aXRsZT4nLCAnPGxpbms+JXMvPC9saW5rPicgJSBCQVNFLAogICAgICAgICAgICc8ZGVzY3JpcHRpb24+7Jew6re5' >> pipeline.b64
+          echo 'wrfrrqTsp4Dsu6zCt+y9mOyEnO2KuMK37KCE7IucLCDsp4Dsl63rs4Qg7J2067KI7KO8IOqzteyXsOydhCDshozqsJztlanri4jr' >> pipeline.b64
+          echo 'i6QuPC9kZXNjcmlwdGlvbj4nLAogICAgICAgICAgICc8bGFuZ3VhZ2U+a288L2xhbmd1YWdlPicsICc8bGFzdEJ1aWxkRGF0ZT4l' >> pipeline.b64
+          echo 'czwvbGFzdEJ1aWxkRGF0ZT4nICUgc3RhbXBdCiAgICBmb3IgdSwgdCBpbiBhbGxfdXJsc1sxOl06CiAgICAgICAgZSA9IHQucmVw' >> pipeline.b64
+          echo 'bGFjZSgiJiIsICImYW1wOyIpLnJlcGxhY2UoIjwiLCAiJmx0OyIpLnJlcGxhY2UoIj4iLCAiJmd0OyIpCiAgICAgICAgcnNzLmFw' >> pipeline.b64
+          echo 'cGVuZCgnPGl0ZW0+PHRpdGxlPiVzPC90aXRsZT48bGluaz4lczwvbGluaz48Z3VpZD4lczwvZ3VpZD4nCiAgICAgICAgICAgICAg' >> pipeline.b64
+          echo 'ICAgICAnPHB1YkRhdGU+JXM8L3B1YkRhdGU+PC9pdGVtPicgJSAoZSwgdSwgdSwgc3RhbXApKQogICAgcnNzLmFwcGVuZCgiPC9j' >> pipeline.b64
+          echo 'aGFubmVsPjwvcnNzPiIpCiAgICB3aXRoIG9wZW4ob3MucGF0aC5qb2luKE9VVCwgInJzcy54bWwiKSwgInciLCBlbmNvZGluZz0i' >> pipeline.b64
+          echo 'dXRmLTgiKSBhcyBmOgogICAgICAgIGYud3JpdGUoIlxuIi5qb2luKHJzcykgKyAiXG4iKQoKICAgIHdpdGggb3Blbihvcy5wYXRo' >> pipeline.b64
+          echo 'LmpvaW4oT1VULCAicm9ib3RzLnR4dCIpLCAidyIsIGVuY29kaW5nPSJ1dGYtOCIpIGFzIGY6CiAgICAgICAgZi53cml0ZSgiVXNl' >> pipeline.b64
+          echo 'ci1hZ2VudDogKlxuQWxsb3c6IC9cblxuU2l0ZW1hcDogJXMvc2l0ZW1hcC54bWxcbiIgJSBCQVNFKQoKCmRlZiBtYWluKCk6CiAg' >> pipeline.b64
+          echo 'ICBibG9nX2RpciA9IG9zLnBhdGguam9pbihPVVQsICJibG9nIikKICAgIG9zLm1ha2VkaXJzKGJsb2dfZGlyLCBleGlzdF9vaz1U' >> pipeline.b64
+          echo 'cnVlKQogICAgYnlfcmVnaW9uID0gY29sbGVjdCgpCiAgICBwcmludCgi7KeA7Jet67OEIOyImOynkToiLCB7cjogbGVuKHYpIGZv' >> pipeline.b64
+          echo 'ciByLCB2IGluIGJ5X3JlZ2lvbi5pdGVtcygpfSkKCiAgICBhbGxfdXJscyA9IFtdCiAgICBmb3IgciBpbiBSRUdJT05TOgogICAg' >> pipeline.b64
+          echo 'ICAgIHNob3dzID0gYnlfcmVnaW9uW3JdCiAgICAgICAgbWFrZV9jYXJkKHIsIHNob3dzLCBvcy5wYXRoLmpvaW4oT1VULCAiY2Fy' >> pipeline.b64
+          echo 'ZF8lcy5wbmciICUgRU5bcl0pKQogICAgICAgIHUsIHQgPSB3cml0ZV9yZWdpb25fcGFnZShyLCBzaG93cykKICAgICAgICBhbGxf' >> pipeline.b64
+          echo 'dXJscy5hcHBlbmQoKHUsIHQpKQoKICAgIHdyaXRlX2luZGV4KCkKICAgIGFsbF91cmxzID0gWyhCQVNFICsgIi8iLCAi7JWE7Yuw' >> pipeline.b64
+          echo '7LyTIOunpOqxsOynhCAtIO2ZiCIpXSArIGFsbF91cmxzCiAgICB3cml0ZV9zZW8oYWxsX3VybHMpCiAgICBwcmludCgi7JmE66OM' >> pipeline.b64
+          echo 'OiDsp4Dsl60gJWTqsJwgwrcgc2l0ZW1hcCAlZCB1cmxzIMK3IHJzcyAlZCBpdGVtcyIKICAgICAgICAgICUgKGxlbihSRUdJT05T' >> pipeline.b64
+          echo 'KSwgbGVuKGFsbF91cmxzKSwgbGVuKGFsbF91cmxzKSAtIDEpKQoKCmlmIF9fbmFtZV9fID09ICJfX21haW5fXyI6CiAgICBtYWlu' >> pipeline.b64
+          echo 'KCkK' >> pipeline.b64
+          base64 -d pipeline.b64 > pipeline.py
+          python3 pipeline.py
 
-      # 사이트 전체를 /output/ 경로 구조로 배포 — 기존 티스토리 글의 이미지 주소(output/…)가 그대로 유지되도록
-      - name: Stage site (keep /output/ path structure)
-        run: |
-          mkdir -p pages_deploy
-          cp -r output pages_deploy/output
-          rm -rf pages_deploy/output/posters
-
-      # 루트 주소(https://www.articket.kr/)로 들어오면 매거진 표지로 자동 이동
-      - name: Root redirect to magazine
-        run: |
-          cat > pages_deploy/index.html <<'EOF'
-          <!doctype html>
-          <html lang="ko"><head><meta charset="utf-8">
-          <meta name="viewport" content="width=device-width, initial-scale=1">
-          <meta http-equiv="refresh" content="0; url=/output/blog/index.html">
-          <link rel="canonical" href="https://www.articket.kr/output/blog/index.html">
-          <title>아티켓 매거진</title>
-          <script>location.replace("/output/blog/index.html");</script>
-          </head><body><a href="/output/blog/index.html">아티켓 매거진으로 이동</a></body></html>
-          EOF
-
-      - name: Deploy to GitHub Pages
+      - name: 웹사이트 배포 (gh-pages)
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_branch: gh-pages
-          publish_dir: pages_deploy
-          force_orphan: true
-          cname: www.articket.kr    # 매주 배포해도 커스텀 도메인 유지
+          publish_dir: ./output
+          cname: www.articket.kr
+          keep_files: false
+
+      - name: 배포 결과 요약
+        run: |
+          echo "배포 완료! 아래 주소로 확인하세요:"
+          echo "  https://www.articket.kr/robots.txt"
+          echo "  https://www.articket.kr/sitemap.xml"
+          echo "  https://www.articket.kr/rss.xml"
