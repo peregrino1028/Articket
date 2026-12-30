@@ -27,12 +27,16 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: 필요한 프로그램 설치
+      - name: 필요한 프로그램 + 한글 폰트 설치
         run: |
           pip install --quiet pillow
           test -f requirements.txt && pip install --quiet -r requirements.txt || true
           sudo apt-get update -qq
           sudo apt-get install -y -qq fonts-nanum
+          mkdir -p fonts
+          cp -f /usr/share/fonts/truetype/nanum/NanumGothic.ttf fonts/ 2>/dev/null || true
+          cp -f /usr/share/fonts/truetype/nanum/NanumGothicBold.ttf fonts/ 2>/dev/null || true
+          echo "fonts/ 폴더:" && ls -la fonts/
 
       - name: build_cards.py 글꼴 경로 호환성 패치 (import 자동 보장)
         run: |
