@@ -125,6 +125,25 @@ jobs:
           base64 -d seo.b64 > seo_gen.py
           python3 seo_gen.py
 
+      - name: 네이버 소유확인 태그 삽입 (모든 HTML)
+        run: |
+          python3 - <<'PYEOF'
+          import glob, re
+          tag = '<meta name="naver-site-verification" content="5f6bd77ff1eab0958ec0d55543daf4fac12491d" />'
+          n = 0
+          for f in glob.glob('**/*.html', recursive=True):
+              s = open(f, encoding='utf-8').read()
+              if 'naver-site-verification' in s:
+                  continue
+              m = re.search(r'<head[^>]*>', s)
+              if not m:
+                  continue
+              s = s[:m.end()] + '\n    ' + tag + s[m.end():]
+              open(f, 'w', encoding='utf-8').write(s)
+              n += 1
+          print(f'네이버 소유확인 태그 {n}개 파일에 삽입 완료')
+          PYEOF
+
       - name: 5) 웹사이트 배포 (gh-pages)
         uses: peaceiris/actions-gh-pages@v4
         with:
